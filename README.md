@@ -2,7 +2,20 @@
   <img src="docs/brand/logo.svg" width="96" height="96" alt="Contest Keeper logo">
 </p>
 
-# ck-website
+<h1 align="center">Contest Keeper Website</h1>
+
+<p align="center">
+  <img alt="Svelte" src="https://img.shields.io/badge/Svelte-ff3e00?style=flat-square&logo=svelte&logoColor=white">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a3a3a?style=flat-square">
+  <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-d69e2e?style=flat-square">
+  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/contest-keeper/ck-website?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
+</p>
+
+<p align="center">
+  <a href="#build-and-run">Build and run</a> ·
+  <a href="https://github.com/contest-keeper/ck-forge/releases/latest">Download Keeper Forge</a> ·
+  <a href="https://github.com/contest-keeper">Contest Keeper</a>
+</p>
 
 The Contest Keeper website: a landing page with a download button for the latest
 [Keeper Forge](https://github.com/contest-keeper/ck-forge) installer.
