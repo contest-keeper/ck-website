@@ -42,7 +42,8 @@ The build reads two variables:
 
 ## Deploy
 
-A merge to `develop` deploys the develop site. A release publishes the public site to GitHub Pages.
+A merge to `develop` deploys the develop site. The public site is meant to be published to GitHub Pages when `develop` is promoted to `main`, but that
+deploy is paused for now: the Pages workflow runs only by hand.
 The infrastructure for the develop site is in [ck-infra](https://github.com/contest-keeper/ck-infra)
 (`infra/website`).
 
