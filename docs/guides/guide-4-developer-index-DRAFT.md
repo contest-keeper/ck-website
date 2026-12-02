@@ -15,14 +15,13 @@ Contest Keeper boots contestants from a USB stick (Keeper OS), configures and wr
 | `ck-forge` | Admin tool: profile editor, base image creation, writing sticks (`ck-writer`), Hub sign-in and registry push. A CLI (`ck-forge`) and a Tauri window (`app/` + Svelte `ui/`); a replacement egui window (`app-egui/`) is being built, parity table in `docs/egui-parity.md`. | `ck-forge/README.md`, `docs/next-steps.md`, `docs/testing-the-writer.md` |
 | `ck-hub` | Server: accounts and organizations, stick registry, heartbeats and events, recordings, commands, Codeforces watcher and matcher, dashboard (static `crates/ck-hub/src/page/`, plain JS, not Svelte, despite the one-line description in `AGENTS.md`). | `ck-hub/README.md`, `docs/storage-identity.md`, `docs/capacity.md`, `docs/replicas.md`, `docs/two-places.md`, `docs/superpowers/specs/` |
 | `ck-infra` | Terraform for Azure (`infra/azure`), the website infra (`infra/website`), Docker Compose (`compose/`). | `ck-infra/README.md`, `docs/azure.md` |
-| `ck-website` | Landing site (Svelte + Vite in `site/`), the plan (`plan/`, start at `plan/context.md`) and decision records (`decisions/`). | `ck-website/README.md`, `decisions/` |
+| `ck-website` | Landing site (Svelte + Vite in `site/`). The plan and decision records are not tracked on `develop` or `main` yet. | `ck-website/README.md` |
 
 Cross-repo data flow: Forge writes `config.json` (schema in `ck-protocol`) into the stick's EFI partition ->
 `ck-agent` applies it at boot -> `ck-agent` sends signed heartbeats and events (HMAC with the stick token) to the Hub
--> Hub shows them and compares with the judge. See `ck-website/decisions/001-settings-on-efi-partition.md`,
-`ck-website/decisions/002-signed-reports.md`, `ck-website/decisions/003-squid-icap-capture.md`.
+-> Hub shows them and compares with the judge. The decision records behind this (settings on the EFI partition, signed reports, Squid ICAP capture) are not tracked in this repository yet.
 
-Note: `ck-website/plan/` and `D:\contest-keeper\sessions\*` are working plans, many stale. Trust the code.
+Note: the plans in `D:\contest-keeper\sessions\*` are working plans, many stale. Trust the code.
 
 ## House rules and checks (same for every repo)
 
@@ -37,7 +36,7 @@ PRs of the ck-* repos**, never put secrets in code, logs or fixtures.
 | ck-hub | the same three; set `CK_TEST_DATABASE_URL` to a throwaway PostgreSQL or the store tests only run on memory (`ck-hub/README.md`, "Tests with PostgreSQL") |
 | ck-forge | the same three, then in `ui/`: `pnpm lint`, `pnpm check`, `pnpm test` |
 | ck-infra | `docker compose config` in `compose/`; `terraform fmt -check` and `terraform validate` in each `infra/` folder |
-| ck-website | none listed; `cd site && pnpm install && pnpm build` (README) |
+| ck-website | none listed; `cd site && pnpm install && pnpm test && pnpm build` (README; `pnpm test` checks the licence script) |
 
 ## Build and test, per repo
 
@@ -84,7 +83,7 @@ resolves, and note any step the docs omit (for example the python test command a
 ## How to add a judge
 
 State today: only Codeforces is built. `ck-hub/README.md` says watching Kilonova and vJudge is not built; the planned
-steps are `ck-website/plan/G-more-platforms/`. A judge has two halves.
+steps are not tracked in this repository yet. A judge has two halves.
 
 1. **On the stick, seeing the contestant's login and submit.** Implement the `Rule` trait in
    `ck-os/crates/ck-capture/src/lib.rs` (`on_request`, `on_response`, returning `Output::Event` with `EventKind::Login`
