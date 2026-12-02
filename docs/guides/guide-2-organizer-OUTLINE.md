@@ -27,7 +27,7 @@ token, Hub session or the Wi-Fi password in a screenshot or the text (blur or us
    The Wi-Fi password is not in the profile: it is typed on the Write page. The egui profile page shows no heartbeat
    interval field (default 15 s from the settings); confirm in a run.
 5. **Base image** (page **Images**, heading "Base images"): **Refresh from the Hub**, pick one, **Download** to the
-   "Writes to" path; **Base image** + **Check**. Also "Make a base image": New image, Keeper OS patch (optional),
+   "Writes to" path; **Base image** + **Check**. Also "Make a base image": New image, Keeper OS patch (needed for a Keeper OS base image; without it the result is a plain desktop),
    **Make the base image** (15 to 40 minutes, needs QEMU, WSL, 30 GB free); "Import a downloaded image": Download,
    SHA-256, **Check and import**. Images tell whether settings must be signed by the Hub and whether first-boot
    enrolment is supported.

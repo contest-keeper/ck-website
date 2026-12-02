@@ -39,10 +39,10 @@ Your computer for this contest starts from a USB stick ("Keeper OS") instead of 
 
 | What | When it applies | Who can see it | How long it is kept |
 |---|---|---|---|
-| **Your screen** (pictures or video of everything on the screen, with the mouse pointer). Default: low-quality video, 1 picture per second at half size. | From about 1 minute after the desktop appears, while the stick runs. | Kept on the stick. Sent to the Hub only if the organizer chose upload. If sent: members of the organizer's team on the Hub. | See the table in Part B. |
-| **Who logged in** to the contest site (your Codeforces handle). | When you log in. | The organizer's Hub team. | See Part B. |
-| **What you submitted** (which problem, language, time, whether accepted, and a fingerprint and size of your code, not the code). | When you submit. | The organizer's Hub team. | See Part B. |
-| **Which web pages the stick loaded** (time, site, page address without the part after "?", the answer, size). Includes sites that were refused. | While the stick runs. | The organizer's Hub team. | See Part B. |
+| **Your screen** (pictures or video of everything on the screen, with the mouse pointer). Default: low-quality video, 1 picture per second at half size. | From about 1 minute after the desktop appears, while the stick runs. | Kept on the stick. Sent to the Hub only if the organizer chose upload. If sent: members of the organizer's team on the Hub. | On the stick: no time limit by default, until the stick is rewritten. On the Hub: 30 days after the upload finishes, unless the organizer chose another period (1 to 365 days). |
+| **Who logged in** to the contest site (your Codeforces handle). | When you log in. | The organizer's Hub team. | No time limit by default. Kept until the organizer archives the stick and the Hub deletes it (7 or 30 days after archiving). |
+| **What you submitted** (which problem, language, time, whether accepted, and a fingerprint and size of your code, not the code). | When you submit. | The organizer's Hub team. | No time limit by default. Kept until the organizer archives the stick and the Hub deletes it (7 or 30 days after archiving). |
+| **Which web pages the stick loaded** (time, site, page address without the part after "?", the answer, size). Includes sites that were refused. | While the stick runs. | The organizer's Hub team. | No time limit by default. Kept until the organizer archives the stick and the Hub deletes it (7 or 30 days after archiving). |
 | **Computer status** (stick number, computer name, team, site, time since start, whether recording works). | About every 15 seconds. | The organizer's Hub team. | Only the latest one is kept. |
 
 Because the screen is recorded, **anything on the screen is in the recording, including a password you type or a

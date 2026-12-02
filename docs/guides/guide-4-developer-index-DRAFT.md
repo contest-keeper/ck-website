@@ -1,7 +1,7 @@
 # Guide 4 (DRAFT): developer index
 
 Status: DRAFT, 2026-12-02. Not committed. Index only: it links the repo docs instead of copying them. Paths are
-relative to `D:\contest-keeper`. Read from the code and READMEs of `develop`.
+relative to `D:\contest-keeper`, except in the table below, where a path with no repo prefix (for example `docs/testing.md`) is relative to the repo in that row. Read from the code and READMEs of `develop`.
 
 ## What the product is
 
