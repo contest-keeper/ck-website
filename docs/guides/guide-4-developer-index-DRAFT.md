@@ -20,7 +20,7 @@ Contest Keeper boots contestants from a USB stick (Keeper OS), configures and wr
 Cross-repo data flow: Forge writes `config.json` (schema in `ck-protocol`) into the stick's EFI partition ->
 `ck-agent` applies it at boot -> `ck-agent` sends signed heartbeats and events (HMAC with the stick token) to the Hub
 -> Hub shows them and compares with the judge. See `ck-website/decisions/001-settings-on-efi-partition.md`,
-`002-signed-reports.md`, `003-squid-icap-capture.md`.
+`ck-website/decisions/002-signed-reports.md`, `ck-website/decisions/003-squid-icap-capture.md`.
 
 Note: `ck-website/plan/` and `D:\contest-keeper\sessions\*` are working plans, many stale. Trust the code.
 
@@ -57,7 +57,7 @@ target). Windows setup (GNU toolchain, WinLibs, Zig, cargo-zigbuild, WSL, QEMU) 
   start|stop|status|user|reset` (port 8089, dev-only DB password, local use only). Postgres tests: the README's
   `docker run ... postgres:17-alpine` and `CK_TEST_DATABASE_URL=... cargo test`; `CK_TEST_DATABASE_REQUIRED=1` makes a
   missing database a failure (CI sets it).
-- **ck-forge** (Windows): from README: `cd ui; pnpm install; pnpm build`, `cargo build -p ck-forge`, copy
+- **ck-forge** (Windows): from README: `cd ui; pnpm install; pnpm build`, `cd ..`, `cargo build -p ck-forge`, copy
   `target/debug/ck-forge.exe` to `app/binaries/ck-forge-x86_64-pc-windows-gnu.exe`, then `cd app; cargo run --features
   custom-protocol`. Installer: `tools/build-installer.ps1`. Writer tests that need a disk image or VHD:
   `tools/test-writer-disk-image.sh`, `tools/test-writer-vhd.ps1` (see `docs/testing-the-writer.md`).
@@ -84,8 +84,7 @@ resolves, and note any step the docs omit (for example the python test command a
 ## How to add a judge
 
 State today: only Codeforces is built. `ck-hub/README.md` says watching Kilonova and vJudge is not built; the planned
-steps are `ck-website/plan/G-more-platforms/`. (A verified vJudge public status endpoint is noted in memory
-`vjudge-public-status-endpoint`, not in code.) A judge has two halves.
+steps are `ck-website/plan/G-more-platforms/`. A judge has two halves.
 
 1. **On the stick, seeing the contestant's login and submit.** Implement the `Rule` trait in
    `ck-os/crates/ck-capture/src/lib.rs` (`on_request`, `on_response`, returning `Output::Event` with `EventKind::Login`
