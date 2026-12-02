@@ -36,7 +36,7 @@ PRs of the ck-* repos**, never put secrets in code, logs or fixtures.
 | ck-hub | the same three; set `CK_TEST_DATABASE_URL` to a throwaway PostgreSQL or the store tests only run on memory (`ck-hub/README.md`, "Tests with PostgreSQL") |
 | ck-forge | the same three, then in `ui/`: `pnpm lint`, `pnpm check`, `pnpm test` |
 | ck-infra | `docker compose config` in `compose/`; `terraform fmt -check` and `terraform validate` in each `infra/` folder |
-| ck-website | none listed; `cd site && pnpm install && pnpm test && pnpm build` (README; `pnpm test` checks the licence script) |
+| ck-website | none listed; `cd site; pnpm install; pnpm test; pnpm build` (README; `pnpm test` checks the licence script) |
 
 ## Build and test, per repo
 
