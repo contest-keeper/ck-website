@@ -138,18 +138,18 @@
               <span class="prev n"><i></i><i></i></span><b>New</b><span>Clean and modern</span>
             </button>
             <button class="opt" type="button" aria-pressed={look === 'classic'} onclick={() => setLook('classic')}>
-              <span class="prev c"><i></i><i></i></span><b>Classic</b><span>Like the browser extension</span>
+              <span class="prev c"><i></i><i></i></span><b>Classic</b><span>Matches the browser extension</span>
             </button>
           </div>
         </div>
         <div>
           <h3>Theme</h3>
           <div class="opts" role="group" aria-label="Theme">
-            <button class="opt" type="button" aria-pressed={mode === 'light'} onclick={() => setMode('light')}><b>Light</b><span>Bright background</span></button>
-            <button class="opt" type="button" aria-pressed={mode === 'dark'} onclick={() => setMode('dark')}><b>Dark</b><span>Easy on the eyes</span></button>
+            <button class="opt" type="button" aria-pressed={mode === 'light'} onclick={() => setMode('light')}><b>Light</b><span>Light background</span></button>
+            <button class="opt" type="button" aria-pressed={mode === 'dark'} onclick={() => setMode('dark')}><b>Dark</b><span>Dark background</span></button>
           </div>
         </div>
-        <p class="hint">Saved on this computer.</p>
+        <p class="hint">Your choice is saved on this computer.</p>
       </div>
     {/if}
   </header>
@@ -178,12 +178,12 @@
         </div>
         <span class="meta first"><span class="dot"></span>{release} &middot; free and open source</span>
         {#if !DEV}
-          <span class="meta faint">Check a download: <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS`}>SHA256SUMS</a></span>
+          <span class="meta faint">To verify a download, run <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS`}>SHA256SUMS</a></span>
         {/if}
         {#if DEV}
           <a class="meta os-link" href={`${HUB}/download/image`}>Sign in to download Keeper OS</a>
         {:else}
-          <span class="meta faint">Keeper OS images are downloaded from your Hub after you sign in</span>
+          <span class="meta faint">Keeper OS images are available from your Hub after you sign in</span>
         {/if}
       </div>
     </section>
