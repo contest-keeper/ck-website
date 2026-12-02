@@ -46,6 +46,8 @@ Your computer for this contest starts from a USB stick ("Keeper OS") instead of 
 | **Which web pages the stick loaded** (time, site, page address without the part after "?", the answer, size). Includes sites that were refused. | While the stick runs. | The organizer's Hub team. | On the Hub: no time limit by default; kept until the organizer archives the stick and the Hub deletes it (7 or 30 days after archiving). On the stick: the copy is removed once the Hub accepts it; what happens to records the Hub refuses for good, and how long the stick's own web access log lasts, is not yet known. |
 | **Computer status** (stick number, computer name, team, site, time since start, whether recording works). | About every 15 seconds. | The organizer's Hub team. | Only the latest one is kept. |
 
+To read logins and submissions, the stick opens the encrypted (https) traffic to the contest site and the other allowed sites, so it can record the items above. Traffic to other sites is blocked, not opened.
+
 Because the screen is recorded, **anything on the screen is in the recording, including a password you type or a
 page you open**. The system never copies passwords into the reports above, but it cannot hide them from a screen
 recording. Do not open private accounts on this computer.
