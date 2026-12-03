@@ -18,8 +18,9 @@
   <a href="https://github.com/contest-keeper">Contest Keeper</a>
 </p>
 
-The Contest Keeper website: a landing page with a download button for the latest
-[Keeper Forge](https://github.com/contest-keeper/ck-forge) installer.
+The Contest Keeper website: a landing page with Windows and macOS download buttons for
+[Keeper Forge](https://github.com/contest-keeper/ck-forge), an appearance panel (look and theme) and a
+licences panel. Until a release is found, the buttons open the releases page.
 
 ![The landing page](docs/images/landing.png)
 
@@ -52,12 +53,13 @@ The infrastructure for the develop site is in [ck-infra](https://github.com/cont
 
 ```sh
 cd site
-pnpm test     # checks the licence script
+pnpm test     # checks the licence classification, the content security policy and the checksum link
 pnpm preview  # serves the built site to look at it
 ```
 
 ## Links
 
+[Guides (drafts, not approved)](docs/guides) ·
 [Contribution guide](https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md) ·
 [Code conventions](https://github.com/contest-keeper/.github/tree/main/conventions) ·
 [Security policy](https://github.com/contest-keeper/.github/blob/main/SECURITY.md) ·
