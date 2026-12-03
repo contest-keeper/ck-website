@@ -53,7 +53,7 @@ The infrastructure for the develop site is in [ck-infra](https://github.com/cont
 
 ```sh
 cd site
-pnpm test     # checks the licence script, the content security policy and the checksum link
+pnpm test     # checks the licence classification, the content security policy and the checksum link
 pnpm preview  # serves the built site to look at it
 ```
 
