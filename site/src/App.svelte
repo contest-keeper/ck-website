@@ -1,6 +1,7 @@
 <script>
   import { onMount, tick } from 'svelte';
   import logo from './logo.svg';
+  import { releaseDownloads } from './downloads.js';
 
   // Change these in one place.
   const HOLDER = 'Robert Popa';
@@ -14,11 +15,6 @@
     ? '/downloads/forge/latest.json'
     : 'https://api.github.com/repos/contest-keeper/ck-forge/releases/latest';
   const HUB = import.meta.env.VITE_HUB_URL?.trim().replace(/\/+$/, '');
-  // Both files keep their names in every release, so these links always give the newest ones.
-  const WINDOWS_ASSET = 'keeper-forge-setup-x64.exe';
-  const MAC_ASSET = 'keeper-forge-macos-universal.dmg';
-  const INSTALLER = DEV ? `${HUB}/download/forge` : `${RELEASES}/latest/download/${WINDOWS_ASSET}`;
-
   let licences;
   let licencesOpen = $state(false);
 
@@ -78,8 +74,8 @@
   }
 
   let release = $state('Latest release');
-  // A button opens the releases page instead of a missing file: until the latest release really carries its
-  // file (a release can be published with none). The develop channel goes through the Hub instead.
+  // Until the version is known, and while a release lacks a file, a button opens the releases page. The develop
+  // channel goes through the Hub instead.
   let download = $state(RELEASES);
   let downloadMac = $state(RELEASES);
 
@@ -93,10 +89,9 @@
       const tag = DEV ? json.version : json.tag_name;
       if (typeof tag === 'string' && /^[\w .+-]{1,40}$/.test(tag)) {
         release = DEV ? `Develop build ${tag}` : `Latest release ${tag}`;
-        const has = (name) => json.assets?.some((asset) => asset?.name === name);
-        if (DEV || has(WINDOWS_ASSET)) download = INSTALLER;
-        if (DEV) downloadMac = `${HUB}/download/forge/macos`;
-        if (!DEV && has(MAC_ASSET)) downloadMac = `${RELEASES}/latest/download/${MAC_ASSET}`;
+        ({ windows: download, mac: downloadMac } = DEV
+          ? { windows: `${HUB}/download/forge`, mac: `${HUB}/download/forge/macos` }
+          : releaseDownloads(json, RELEASES));
       }
     } catch {
       /* keep the plain text */
