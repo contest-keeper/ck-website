@@ -210,6 +210,12 @@
         </p>
       </div>
     </details>
+    <nav class="legal" aria-label="Legal">
+      <a href="./legal/privacy/">Privacy</a>
+      <a href="./legal/terms/">Terms</a>
+      <a href="./legal/cookies/">Cookies</a>
+      <a href="./legal/imprint/">Legal notice</a>
+    </nav>
     <span>Copyright &copy; {YEARS} {HOLDER}</span>
   </footer>
 </div>

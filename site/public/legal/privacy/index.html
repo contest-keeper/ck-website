@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy notice · Contest Keeper</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../legal.css" />
+  </head>
+  <body>
+    <header><a href="../../">Contest Keeper</a> <a href="#ro" lang="ro">Română</a></header>
+    <div class="draft" role="note">
+      <p><b>Draft, not reviewed by a lawyer.</b> Do not rely on this text. It does not guarantee that any use of Contest Keeper complies with the law.</p>
+
+      <p lang="ro"><b>Proiect, nerevizuit de un jurist.</b> Nu vă bazați pe acest text. El nu garantează că o utilizare a Contest Keeper respectă legea.</p>
+
+    </div>
+
+    <main>
+      <article>
+        <h1>Privacy notice</h1>
+        <p>This notice describes what Contest Keeper does with personal data. Contest Keeper is software: Keeper Forge (writes USB sticks), Keeper OS (the system on the stick), Keeper Hub (a web dashboard) and this website. It is written from the program code; it is not a statement that any use of it is lawful.</p>
+<h2>Who is responsible</h2>
+<p><b>For everything a contest stick reports or records</b>, the organizer of the contest (the school, club or other body that set it up) is the data controller. Ask the organizer first. Where the Keeper Hub is hosted by the operator named below, the operator processes that data for the organizer as a processor, under the <a href="../dpa/">data processing agreement</a>.</p>
+<p><b>For Hub user accounts, sign-in security, e-mail from the Hub and this website</b>, the operator is the controller: <mark>[TO FILL: operator name, address and privacy contact, see the legal notice]</mark>. Data protection officer: <mark>[TO FILL: name and contact, or state why none is appointed]</mark>.</p>
+<p>If an organizer runs its own copy of the Hub, the operator above processes none of that data.</p>
+<h2>Data from contest sticks (the organizer is the controller)</h2>
+<p>The organizer chooses the settings; the table gives the program's defaults. Nothing is sent to a Hub when the stick has no Hub address.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Content</th><th scope="col">Who sees it</th></tr>
+</thead>
+<tbody><tr><td>Screen recording</td><td>Video or pictures of the whole screen with the mouse pointer. No sound, no camera. Default: 1 picture per second at half size, starting about a minute after the desktop appears. Can be turned off.</td><td>Kept on the stick. Uploaded to the Hub only if the organizer chose upload.</td></tr>
+<tr><td>Screenshot</td><td>One picture of the screen when a member of the organization asks for it, also when recording is off.</td><td>Uploaded to the Hub.</td></tr>
+<tr><td>Names</td><td>Team name, and the contestant's own name when the stick asks for it.</td><td>The organizer's members on the Hub.</td></tr>
+<tr><td>Contest site activity</td><td>User name on the contest site (Codeforces, VJudge); each submission: contest, problem, language, result or run number, size and a fingerprint (hash) of the code. Not the source code.</td><td>The organizer's members on the Hub.</td></tr>
+<tr><td>Web history</td><td>For pages and connections, including refused ones: time, site, address path without the part after “?” (shortened), method, answer code, size, type.</td><td>The organizer's members on the Hub.</td></tr>
+<tr><td>Messages</td><td>What the contestant writes to the organizers and what the organizers send.</td><td>The contestant at that computer and the organizer's members on the Hub.</td></tr>
+<tr><td>Computer status</td><td>Stick number, computer name, team, site, software version, time since start, recorder state.</td><td>The organizer's members on the Hub.</td></tr>
+<tr><td>Judge listings</td><td>If the organizer follows a contest: handles, problems, submission numbers and times read from the public listings of Codeforces or VJudge, compared with the sticks' reports.</td><td>The organizer's members on the Hub.</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Encrypted web traffic is opened on the stick.</b> The stick decrypts the https traffic to the sites the organizer allows, using a certificate made on that stick, to read the user name, submissions and web history above. Other sites are blocked. Passwords, cookies and session identifiers are not put into reports, but anything visible on the screen can appear in a recording or screenshot.</p>
+<p>Every member of the organization, including the lowest role (viewer), can see the data above and open recordings. Organizers can also lock the screen, unlock it, shut the computer down, start or stop recording and change the allowed sites.</p>
+<p>A mismatch between a judge's listing and a stick's reports is a warning for a person to check. The software takes no decision about a contestant by itself.</p>
+<h2>Data about Hub users (the operator is the controller)</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Proposed legal basis (GDPR art. 6(1))</th></tr>
+</thead>
+<tbody><tr><td>E-mail address, password (kept only as an Argon2id hash), account dates, memberships and roles</td><td>To give you an account</td><td>(b) contract: the terms of service</td></tr>
+<tr><td>Session cookie (a random token; the Hub keeps its hash)</td><td>To keep you signed in</td><td>(b)</td></tr>
+<tr><td>IP address, counted in memory for failed sign-ins and similar limits</td><td>To stop password guessing and abuse</td><td>(f) legitimate interest in security</td></tr>
+<tr><td>Activity log: which member did what, with their e-mail address</td><td>So the organization can see changes</td><td>(f)</td></tr>
+<tr><td>Address and content of verification, password-reset and invitation e-mails</td><td>To send them</td><td>(b), and (f) for invitations</td></tr>
+<tr><td>Technical server logs (outcomes, stick numbers, errors)</td><td>To run and protect the service</td><td>(f)</td></tr>
+</tbody>
+</table>
+</div>
+<p>An account is needed to use the Hub; without an e-mail address and password none can be made. The organizer's own settings (contest profiles, wallpapers, files for the contestant's desktop, contest names, stick records with team, place and machine number, a hash of each USB disk's serial number and size with its last four characters) are processed for the organizer.</p>
+<p><b>Keeper Forge</b> keeps on the organizer's own computer: the list of sticks made (including each stick's secret), contest profiles, a plain log of steps, and the Hub sign-in in the Windows Credential Manager or macOS Keychain. It contacts GitHub to look for updates.</p>
+<p><b>This website</b> is static pages. When it looks up the latest release, your browser asks api.github.com, so GitHub receives your IP address. The hosting and proxy providers process your IP address to deliver the pages. See <a href="../cookies/">cookies</a>.</p>
+<h2>Recipients and transfers</h2>
+<p>Service providers are listed under <a href="../subprocessors/">sub-processors</a>. Codeforces, VJudge and any other allowed site receive the contestant's traffic because the contestant uses them; if the organizer follows a contest, the Hub also asks Codeforces or VJudge about the handles seen. Data may be processed outside the European Economic Area by some providers: <mark>[TO FILL: hosting region of the Hub, and the transfer safeguard for each provider outside the EEA]</mark>.</p>
+<h2 id="retention">How long data is kept</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Kept for</th></tr>
+</thead>
+<tbody><tr><td>Recordings on the stick</td><td>No time limit, unless the organizer sets a number of days; old files are then removed when the stick next runs its upload job. An uploaded copy stays on the stick under the same rule.</td></tr>
+<tr><td>Recordings and screenshots on the Hub</td><td>30 days after the upload finishes (a Hub setting, 1 to 365 days). Unfinished uploads: 3 days.</td></tr>
+<tr><td>Names, contest site activity, web history, contestant messages, command results</td><td>No time limit while the stick exists on the Hub. Removed when an organizer archives the stick (deletion after 7 or 30 days) or deletes the archived stick.</td></tr>
+<tr><td>Computer status</td><td>Only the latest report, and the first and last time each start of the computer was heard from; removed with the stick.</td></tr>
+<tr><td>Organizer's commands and messages to sticks</td><td>90 days, or until the stick is deleted.</td></tr>
+<tr><td>Judge listings</td><td><b>No time limit. Deleting a stick or contest does not remove them.</b></td></tr>
+<tr><td>Activity log</td><td>30 days (owners and admins can also clear it).</td></tr>
+<tr><td>Hub accounts</td><td>Never confirmed: removed after 48 hours. Confirmed accounts: no time limit; there is no button to delete one, ask the contact above.</td></tr>
+<tr><td>Sessions, e-mail links, invitations</td><td>Sessions end after 12 hours; confirmation links after 1 day, reset links after 1 hour, invitations after 7 days; ended ones are removed by a regular clean-up.</td></tr>
+<tr><td>Codes for adding sticks</td><td>Removed about 31 days after they were made.</td></tr>
+<tr><td>Server logs</td><td>30 days in Azure Log Analytics.</td></tr>
+<tr><td>Database backups</td><td>7 days; deleted data can remain in them for that long.</td></tr>
+<tr><td>Reports waiting while the Hub is unreachable (only if that queue is switched on)</td><td>At most 14 days.</td></tr>
+<tr><td>Other data on the stick</td><td>Copies of up to 20,000 sent reports and 200 refused ones, the newest 200 messages, and the system's own web and system logs. A “team reset” removes the contestant account, messages and names, but <b>not</b> recordings, report copies or logs. Rewriting the stick replaces its contents; this is not a promise of secure erasure.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="rights">Your rights and how to use them</h2>
+<p>You can ask for access to your data, a copy, correction, deletion, restriction, portability, and you can object to processing based on legitimate interests or a public task. Where processing relies on consent you can withdraw it at any time; that does not affect what was done before. Some rights have conditions and exceptions.</p>
+<ul><li>Contest data: ask the organizer. The operator helps the organizer as processor.</li>
+<li>Hub account and website: ask <mark>[TO FILL: operator privacy contact]</mark>.</li>
+<li>A parent or guardian can ask for a child, and may be asked to show who they are.</li>
+<li>The answer is due within one month; it can be extended by two more months for complex requests, and you must be told.</li>
+<li>The software has no self-service export or deletion of one person's data. Requests are handled by hand, and some data can only be removed together with the whole stick.</li>
+</ul>
+<p>You can complain to the Romanian supervisory authority, ANSPDCP (B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, 010336 București, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>), or to the authority where you live or work, and you can go to court.</p>
+<h2 id="security">Security measures</h2>
+<ul><li>Hub passwords are hashed with Argon2id (at least 12 characters); failed sign-ins are limited.</li>
+<li>The session cookie cannot be read by scripts, is sent only over https and only from the Hub's own pages, and ends after 12 hours.</li>
+<li>Each organization's data is separated; members have the roles owner, admin or viewer. Platform staff of the app cannot open an organization's data; whoever administers the cloud account technically could.</li>
+<li>Sticks sign what they send with their own secret; reports are chained so gaps and changes show; commands to sticks are signed and expire.</li>
+<li>In the hosted setup: https only; the database accepts only the Hub's cloud identity, not account keys; recordings are in private storage reached with short-lived signed links.</li>
+<li>A Wi-Fi password is kept by the Hub only if the Hub has an encryption key, and then encrypted (AES-256-GCM).</li>
+<li>On the stick, recordings are in a folder only the administrator account can read, and the traffic certificate is made on the stick, lasts 60 days and its key stays there. <b>Keeper OS does not encrypt the stick:</b> anyone holding it can read its contents on another computer. Keep sticks under control.</li>
+</ul>
+<h2>Changes</h2>
+<p>Version and date: <mark>[TO FILL]</mark>.</p>
+
+      </article>
+      <article id="ro" lang="ro">
+        <h1>Notă de informare privind datele personale</h1>
+        <p>Această notă descrie ce face Contest Keeper cu datele personale. Contest Keeper este software: Keeper Forge (scrie stick-uri USB), Keeper OS (sistemul de pe stick), Keeper Hub (panou web) și acest site. Textul este scris pe baza codului programului; nu afirmă că o anumită utilizare este legală.</p>
+<h2>Cine răspunde</h2>
+<p><b>Pentru tot ce raportează sau înregistrează un stick de concurs</b>, operatorul de date este organizatorul concursului (școala, clubul sau altă entitate care l-a pregătit). Întrebați mai întâi organizatorul. Când Keeper Hub este găzduit de entitatea numită mai jos, aceasta prelucrează datele pentru organizator, ca persoană împuternicită, conform <a href="../dpa/">acordului de prelucrare</a>.</p>
+<p><b>Pentru conturile din Hub, securitatea autentificării, e-mailurile trimise de Hub și acest site</b>, operatorul de date este furnizorul serviciului: <mark>[DE COMPLETAT: denumire, adresă și contact pentru protecția datelor, vezi informațiile legale]</mark>. Responsabil cu protecția datelor: <mark>[DE COMPLETAT: nume și contact, sau motivul pentru care nu este desemnat]</mark>.</p>
+<p>Dacă organizatorul rulează propria copie a Hub-ului, furnizorul de mai sus nu prelucrează acele date.</p>
+<h2>Datele de pe stick-urile de concurs (operator: organizatorul)</h2>
+<p>Organizatorul alege setările; tabelul arată valorile implicite. Dacă stick-ul nu are adresa unui Hub, nu se trimite nimic.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Conținut</th><th scope="col">Cine le vede</th></tr>
+</thead>
+<tbody><tr><td>Înregistrarea ecranului</td><td>Video sau imagini ale întregului ecran, cu cursorul. Fără sunet, fără cameră. Implicit: o imagine pe secundă, la jumătate din dimensiune, începând la circa un minut după apariția desktopului. Poate fi oprită.</td><td>Păstrată pe stick. Încărcată în Hub doar dacă organizatorul a ales încărcarea.</td></tr>
+<tr><td>Captură de ecran</td><td>O imagine a ecranului când un membru al organizației o cere, chiar și cu înregistrarea oprită.</td><td>Încărcată în Hub.</td></tr>
+<tr><td>Nume</td><td>Numele echipei și numele concurentului, când stick-ul le cere.</td><td>Membrii organizației în Hub.</td></tr>
+<tr><td>Activitatea pe site-ul de concurs</td><td>Numele de utilizator (Codeforces, VJudge); pentru fiecare soluție trimisă: concurs, problemă, limbaj, rezultat sau număr de rulare, dimensiune și o amprentă (hash) a codului. Nu codul sursă.</td><td>Membrii organizației în Hub.</td></tr>
+<tr><td>Istoricul web</td><td>Pentru pagini și conexiuni, inclusiv cele refuzate: ora, site-ul, calea adresei fără partea de după „?” (scurtată), metoda, codul de răspuns, dimensiunea, tipul.</td><td>Membrii organizației în Hub.</td></tr>
+<tr><td>Mesaje</td><td>Ce scrie concurentul organizatorilor și ce trimit organizatorii.</td><td>Concurentul de la acel calculator și membrii organizației în Hub.</td></tr>
+<tr><td>Starea calculatorului</td><td>Numărul stick-ului, numele calculatorului, echipa, locul, versiunea, timpul de la pornire, starea înregistrării.</td><td>Membrii organizației în Hub.</td></tr>
+<tr><td>Listele arbitrului online</td><td>Dacă organizatorul urmărește un concurs: nume de utilizator, probleme, numere și ore ale soluțiilor, citite din listele publice Codeforces sau VJudge și comparate cu rapoartele stick-urilor.</td><td>Membrii organizației în Hub.</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Traficul web criptat este deschis pe stick.</b> Stick-ul decriptează traficul https către site-urile permise de organizator, cu un certificat creat pe acel stick, pentru a citi numele de utilizator, soluțiile trimise și istoricul de mai sus. Celelalte site-uri sunt blocate. Parolele, cookie-urile și identificatorii de sesiune nu sunt puse în rapoarte, dar tot ce se vede pe ecran poate apărea într-o înregistrare sau captură.</p>
+<p>Orice membru al organizației, inclusiv cu rolul cel mai mic (vizualizator), vede datele de mai sus și poate deschide înregistrările. Organizatorii pot și bloca sau debloca ecranul, opri calculatorul, porni sau opri înregistrarea și schimba site-urile permise.</p>
+<p>O nepotrivire între lista arbitrului online și rapoartele unui stick este un avertisment pe care îl verifică un om. Programul nu ia singur nicio decizie despre un concurent.</p>
+<h2>Datele utilizatorilor Hub (operator: furnizorul serviciului)</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Scop</th><th scope="col">Temei propus (art. 6 alin. (1) RGPD)</th></tr>
+</thead>
+<tbody><tr><td>Adresa de e-mail, parola (păstrată doar ca hash Argon2id), datele contului, apartenența și rolurile</td><td>Pentru a avea cont</td><td>(b) contract: termenii serviciului</td></tr>
+<tr><td>Cookie de sesiune (un cod aleator; Hub-ul păstrează hash-ul lui)</td><td>Pentru a rămâne autentificat</td><td>(b)</td></tr>
+<tr><td>Adresa IP, numărată în memorie pentru autentificări eșuate și limite similare</td><td>Împotriva ghicirii parolelor și a abuzurilor</td><td>(f) interes legitim de securitate</td></tr>
+<tr><td>Jurnalul de activitate: ce a făcut fiecare membru, cu adresa de e-mail</td><td>Ca organizația să vadă modificările</td><td>(f)</td></tr>
+<tr><td>Adresa și conținutul e-mailurilor de confirmare, resetare a parolei și invitație</td><td>Pentru trimiterea lor</td><td>(b), iar pentru invitații (f)</td></tr>
+<tr><td>Jurnale tehnice ale serverului (rezultate, numere de stick, erori)</td><td>Funcționarea și protejarea serviciului</td><td>(f)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pentru a folosi Hub-ul este nevoie de cont; fără adresă de e-mail și parolă contul nu poate fi creat. Setările organizatorului (profiluri de concurs, imagini de fundal, fișiere pentru desktopul concurentului, concursuri, evidența stick-urilor cu echipa, locul și numărul calculatorului, un hash al seriei și dimensiunii fiecărui disc USB cu ultimele patru caractere) sunt prelucrate pentru organizator.</p>
+<p><b>Keeper Forge</b> păstrează pe calculatorul organizatorului: lista stick-urilor create (inclusiv secretul fiecăruia), profilurile, un jurnal al pașilor și autentificarea la Hub în Windows Credential Manager sau macOS Keychain. Contactează GitHub pentru actualizări.</p>
+<p><b>Acest site</b> este format din pagini statice. Pentru a afla ultima versiune, browserul întreabă api.github.com, deci GitHub primește adresa IP. Furnizorii de găzduire și proxy prelucrează adresa IP pentru a livra paginile. Vezi <a href="../cookies/">cookie-uri</a>.</p>
+<h2>Destinatari și transferuri</h2>
+<p>Furnizorii sunt enumerați la <a href="../subprocessors/">subîmputerniciți</a>. Codeforces, VJudge și celelalte site-uri permise primesc traficul concurentului pentru că el le folosește; dacă organizatorul urmărește un concurs, Hub-ul întreabă și el Codeforces sau VJudge despre numele de utilizator văzute. Unii furnizori pot prelucra date în afara Spațiului Economic European: <mark>[DE COMPLETAT: regiunea de găzduire a Hub-ului și garanția de transfer pentru fiecare furnizor din afara SEE]</mark>.</p>
+<h2 id="pastrare">Cât timp se păstrează datele</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Durata</th></tr>
+</thead>
+<tbody><tr><td>Înregistrările de pe stick</td><td>Fără limită, dacă organizatorul nu stabilește un număr de zile; fișierele vechi sunt șterse la următoarea rulare a sarcinii de încărcare de pe stick. Copia încărcată rămâne pe stick după aceeași regulă.</td></tr>
+<tr><td>Înregistrări și capturi în Hub</td><td>30 de zile de la terminarea încărcării (setare a Hub-ului, 1–365 zile). Încărcări neterminate: 3 zile.</td></tr>
+<tr><td>Nume, activitate pe site-ul de concurs, istoric web, mesajele concurentului, rezultatele comenzilor</td><td>Fără limită cât timp stick-ul există în Hub. Se șterg când organizatorul arhivează stick-ul (ștergere după 7 sau 30 de zile) sau șterge stick-ul arhivat.</td></tr>
+<tr><td>Starea calculatorului</td><td>Doar ultimul raport și prima/ultima oră la care a fost auzită fiecare pornire; se șterg odată cu stick-ul.</td></tr>
+<tr><td>Comenzile și mesajele organizatorului către stick-uri</td><td>90 de zile sau până la ștergerea stick-ului.</td></tr>
+<tr><td>Listele arbitrului online</td><td><b>Fără limită. Ștergerea unui stick sau concurs nu le șterge.</b></td></tr>
+<tr><td>Jurnalul de activitate</td><td>30 de zile (proprietarii și administratorii îl pot și goli).</td></tr>
+<tr><td>Conturile Hub</td><td>Neconfirmate: șterse după 48 de ore. Confirmate: fără limită; nu există buton de ștergere, cereți la contactul de mai sus.</td></tr>
+<tr><td>Sesiuni, linkuri din e-mail, invitații</td><td>Sesiunile expiră după 12 ore; linkul de confirmare după o zi, cel de resetare după o oră, invitațiile după 7 zile; cele expirate sunt șterse de o curățare periodică.</td></tr>
+<tr><td>Coduri pentru adăugarea stick-urilor</td><td>Șterse la circa 31 de zile de la creare.</td></tr>
+<tr><td>Jurnalele serverului</td><td>30 de zile în Azure Log Analytics.</td></tr>
+<tr><td>Copiile de siguranță ale bazei de date</td><td>7 zile; datele șterse pot rămâne în ele atât.</td></tr>
+<tr><td>Rapoarte în așteptare când Hub-ul nu răspunde (doar dacă această coadă este activată)</td><td>Cel mult 14 zile.</td></tr>
+<tr><td>Alte date de pe stick</td><td>Copii a cel mult 20.000 de rapoarte trimise și 200 refuzate, ultimele 200 de mesaje și jurnalele web și de sistem. „Resetarea echipei” șterge contul concurentului, mesajele și numele, dar <b>nu</b> înregistrările, copiile rapoartelor sau jurnalele. Rescrierea stick-ului înlocuiește conținutul; nu garantează ștergerea sigură.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="drepturi">Drepturile dumneavoastră</h2>
+<p>Puteți cere acces la date, o copie, rectificare, ștergere, restricționare, portabilitate și vă puteți opune prelucrării bazate pe interes legitim sau pe o sarcină de interes public. Dacă prelucrarea se bazează pe consimțământ, îl puteți retrage oricând, fără efect asupra a ceea ce s-a făcut înainte. Unele drepturi au condiții și excepții.</p>
+<ul><li>Datele de concurs: adresați-vă organizatorului. Furnizorul îl ajută, ca persoană împuternicită.</li>
+<li>Contul Hub și site-ul: <mark>[DE COMPLETAT: contactul pentru protecția datelor]</mark>.</li>
+<li>Un părinte sau tutore poate face cererea pentru un copil și i se poate cere să dovedească cine este.</li>
+<li>Răspunsul se dă în cel mult o lună; termenul se poate prelungi cu două luni pentru cereri complexe, iar dumneavoastră trebuie să fiți anunțat.</li>
+<li>Programul nu are export sau ștergere automată pentru datele unei singure persoane. Cererile se rezolvă manual, iar unele date se pot șterge doar împreună cu tot stick-ul.</li>
+</ul>
+<p>Puteți depune plângere la ANSPDCP (B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, 010336 București, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>) sau la autoritatea din locul unde locuiți ori lucrați și vă puteți adresa instanței.</p>
+<h2 id="securitate">Măsuri de securitate</h2>
+<ul><li>Parolele din Hub sunt stocate ca hash Argon2id (minimum 12 caractere); încercările eșuate sunt limitate.</li>
+<li>Cookie-ul de sesiune nu poate fi citit de scripturi, se trimite doar prin https și doar din paginile Hub-ului și expiră după 12 ore.</li>
+<li>Datele fiecărei organizații sunt separate; rolurile sunt proprietar, administrator, vizualizator. Personalul platformei nu poate deschide din aplicație datele unei organizații; cine administrează contul de cloud ar putea tehnic.</li>
+<li>Stick-urile semnează ce trimit cu un secret propriu; rapoartele sunt înlănțuite, ca să se vadă lipsurile și modificările; comenzile sunt semnate și expiră.</li>
+<li>În varianta găzduită: doar https; baza de date acceptă numai identitatea de cloud a Hub-ului, nu chei de cont; înregistrările sunt în stocare privată, accesată prin linkuri semnate de scurtă durată.</li>
+<li>Parola Wi-Fi este păstrată de Hub doar dacă acesta are o cheie de criptare, și atunci criptată (AES-256-GCM).</li>
+<li>Pe stick, înregistrările sunt într-un dosar citibil doar de administrator, iar certificatul pentru trafic este creat pe stick, durează 60 de zile și cheia rămâne acolo. <b>Keeper OS nu criptează stick-ul:</b> cine îl are îi poate citi conținutul pe alt calculator. Păstrați stick-urile sub control.</li>
+</ul>
+<h2>Modificări</h2>
+<p>Versiunea și data: <mark>[DE COMPLETAT]</mark>.</p>
+
+      </article>
+    </main>
+    <footer>
+      <nav aria-label="Legal pages">
+        <a href="../privacy/">Privacy notice / <span lang="ro">Confidențialitate</span></a>
+        <a href="../contestants/">For contestants / <span lang="ro">Pentru concurenți</span></a>
+        <a href="../guardians/">For parents and guardians / <span lang="ro">Pentru părinți și tutori</span></a>
+        <a href="../terms/">Terms of service / <span lang="ro">Termeni</span></a>
+        <a href="../cookies/">Cookies / <span lang="ro">Cookie-uri</span></a>
+        <a href="../dpa/">Data processing agreement / <span lang="ro">Acord de prelucrare</span></a>
+        <a href="../subprocessors/">Sub-processors / <span lang="ro">Subîmputerniciți</span></a>
+        <a href="../imprint/">Legal notice / <span lang="ro">Informații legale</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+// The Hub, the e-mails and the contest sticks' texts point at these addresses: renaming one breaks them.
+const SLUGS = ['privacy', 'terms', 'cookies', 'dpa', 'contestants', 'guardians', 'subprocessors', 'imprint'];
+const root = new URL('../public/legal/', import.meta.url);
+const app = readFileSync(new URL('../src/App.svelte', import.meta.url), 'utf8');
+
+for (const slug of SLUGS) {
+  test(`legal page ${slug} keeps its address, its strict CSP and working local links`, () => {
+    const page = new URL(`${slug}/index.html`, root);
+    const html = readFileSync(page, 'utf8');
+    assert.match(html, /Content-Security-Policy" content="default-src 'none';/);
+    assert.ok(!/unsafe-inline|unsafe-eval|<script|\sstyle=|\son\w+=/.test(html));
+    assert.ok(html.includes('lang="ro"'));
+    for (const [, href] of html.matchAll(/href="(\.[^"]*|#[^"]*)"/g)) {
+      const [path, anchor] = href.split('#');
+      let target = new URL(path || 'index.html', page);
+      // "../../" is the site root, which the build makes from site/index.html.
+      if (href === '../../') continue;
+      if (path.endsWith('/')) target = new URL('index.html', target);
+      assert.ok(existsSync(target), `${slug}: ${href} leads nowhere`);
+      if (anchor) assert.ok(readFileSync(target, 'utf8').includes(`id="${anchor}"`), `${slug}: no #${anchor}`);
+    }
+  });
+}
+
+test('the landing page links to the privacy, terms, cookie and imprint pages', () => {
+  for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`./legal/${slug}/`), slug);
+});

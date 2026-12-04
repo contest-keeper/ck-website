@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sub-processors · Contest Keeper</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../legal.css" />
+  </head>
+  <body>
+    <header><a href="../../">Contest Keeper</a> <a href="#ro" lang="ro">Română</a></header>
+    <div class="draft" role="note">
+      <p><b>Draft, not reviewed by a lawyer.</b> Do not rely on this text. It does not guarantee that any use of Contest Keeper complies with the law.</p>
+
+      <p lang="ro"><b>Proiect, nerevizuit de un jurist.</b> Nu vă bazați pe acest text. El nu garantează că o utilizare a Contest Keeper respectă legea.</p>
+
+    </div>
+
+    <main>
+      <article>
+        <h1>Sub-processors</h1>
+        <p>Providers used by the hosted setup, taken from its infrastructure code. Contracting entity, region and transfer safeguard must be confirmed: <mark>[TO FILL]</mark>.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Provider</th><th scope="col">Used for</th><th scope="col">Data</th><th scope="col">Where</th></tr>
+</thead>
+<tbody><tr><td>Microsoft Azure: Container Apps, Cosmos DB, Blob Storage, Key Vault, Log Analytics</td><td>Running the Hub, database and backups, recordings, logs</td><td>All Hub data</td><td><mark>[TO FILL: Azure region]</mark></td></tr>
+<tr><td>Microsoft Azure Communication Services Email</td><td>Sending Hub e-mail</td><td>Recipient address and the message</td><td>Data location set to Europe</td></tr>
+<tr><td>Microsoft Azure Service Bus (only if the outage queue is switched on)</td><td>Holding stick reports while the Hub is unreachable</td><td>Stick reports</td><td><mark>[TO FILL: Azure region]</mark></td></tr>
+<tr><td>Microsoft Azure Storage (static website)</td><td>Hosting this website</td><td>Visitors' request data, such as IP address</td><td><mark>[TO FILL: Azure region]</mark></td></tr>
+<tr><td>Cloudflare</td><td>Proxy in front of this website; DNS records. Traffic to the Hub is not proxied through Cloudflare.</td><td>Website visitors' request data, such as IP address</td><td>Global network; <mark>[TO FILL: safeguard]</mark></td></tr>
+<tr><td>GitHub (Microsoft group)</td><td>Source code and downloads; the website and Forge look up releases there</td><td>IP address of whoever asks</td><td><mark>[TO FILL: safeguard]</mark></td></tr>
+</tbody>
+</table>
+</div>
+<p>Codeforces, VJudge and other contest sites are not sub-processors: they are independent services the contestant uses, and the Hub reads their public listings when an organizer follows a contest.</p>
+<p>Changes are announced as the <a href="../dpa/">agreement</a> says.</p>
+
+      </article>
+      <article id="ro" lang="ro">
+        <h1>Subîmputerniciți</h1>
+        <p>Furnizorii folosiți de varianta găzduită, preluați din codul de infrastructură. Entitatea contractantă, regiunea și garanția de transfer trebuie confirmate: <mark>[DE COMPLETAT]</mark>.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Furnizor</th><th scope="col">Folosit pentru</th><th scope="col">Date</th><th scope="col">Unde</th></tr>
+</thead>
+<tbody><tr><td>Microsoft Azure: Container Apps, Cosmos DB, Blob Storage, Key Vault, Log Analytics</td><td>Rularea Hub-ului, baza de date și copiile ei, înregistrările, jurnalele</td><td>Toate datele din Hub</td><td><mark>[DE COMPLETAT: regiunea Azure]</mark></td></tr>
+<tr><td>Microsoft Azure Communication Services Email</td><td>Trimiterea e-mailurilor din Hub</td><td>Adresa destinatarului și mesajul</td><td>Locația datelor setată: Europa</td></tr>
+<tr><td>Microsoft Azure Service Bus (doar dacă este activată coada pentru întreruperi)</td><td>Păstrarea rapoartelor cât timp Hub-ul nu răspunde</td><td>Rapoartele stick-urilor</td><td><mark>[DE COMPLETAT: regiunea Azure]</mark></td></tr>
+<tr><td>Microsoft Azure Storage (site static)</td><td>Găzduirea acestui site</td><td>Datele cererilor vizitatorilor, de exemplu adresa IP</td><td><mark>[DE COMPLETAT: regiunea Azure]</mark></td></tr>
+<tr><td>Cloudflare</td><td>Proxy în fața site-ului; înregistrări DNS. Traficul către Hub nu trece prin proxy-ul Cloudflare.</td><td>Datele cererilor vizitatorilor site-ului, de exemplu adresa IP</td><td>Rețea globală; <mark>[DE COMPLETAT: garanția]</mark></td></tr>
+<tr><td>GitHub (grupul Microsoft)</td><td>Cod sursă și descărcări; site-ul și Forge caută acolo versiunile</td><td>Adresa IP a celui care întreabă</td><td><mark>[DE COMPLETAT: garanția]</mark></td></tr>
+</tbody>
+</table>
+</div>
+<p>Codeforces, VJudge și alte site-uri de concurs nu sunt subîmputerniciți: sunt servicii independente folosite de concurent, iar Hub-ul le citește listele publice când organizatorul urmărește un concurs.</p>
+<p>Modificările se anunță cum prevede <a href="../dpa/">acordul</a>.</p>
+
+      </article>
+    </main>
+    <footer>
+      <nav aria-label="Legal pages">
+        <a href="../privacy/">Privacy notice / <span lang="ro">Confidențialitate</span></a>
+        <a href="../contestants/">For contestants / <span lang="ro">Pentru concurenți</span></a>
+        <a href="../guardians/">For parents and guardians / <span lang="ro">Pentru părinți și tutori</span></a>
+        <a href="../terms/">Terms of service / <span lang="ro">Termeni</span></a>
+        <a href="../cookies/">Cookies / <span lang="ro">Cookie-uri</span></a>
+        <a href="../dpa/">Data processing agreement / <span lang="ro">Acord de prelucrare</span></a>
+        <a href="../subprocessors/">Sub-processors / <span lang="ro">Subîmputerniciți</span></a>
+        <a href="../imprint/">Legal notice / <span lang="ro">Informații legale</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>
