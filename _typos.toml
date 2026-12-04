@@ -1,0 +1,6 @@
+# The legal pages hold Romanian text, marked lang="ro". English around it stays checked.
+[default]
+extend-ignore-re = [
+  '(?s)<article id="ro" lang="ro">.*?</article>',
+  '<(p|span) lang="ro">.*?</(p|span)>',
+]

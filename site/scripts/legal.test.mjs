@@ -26,6 +26,13 @@ for (const slug of SLUGS) {
   });
 }
 
+test('the only address of the project in the legal pages is the support one', () => {
+  for (const slug of SLUGS) {
+    const html = readFileSync(new URL(`${slug}/index.html`, root), 'utf8');
+    for (const [address] of html.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) assert.equal(address, 'support@contestkeeper.com', slug);
+  }
+});
+
 test('the landing page links to the privacy, terms, cookie and imprint pages', () => {
   for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`./legal/${slug}/`), slug);
 });
