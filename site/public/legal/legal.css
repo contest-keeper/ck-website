@@ -1,0 +1,17 @@
+/* The legal pages are plain files outside the app, so they carry their own few styles. */
+:root { color-scheme: light dark; --bg: #fff; --ink: #0f1f2e; --soft: #5b6b78; --hair: #e1ecec; --link: #0b7c7a; --warn: #fff3c4; --warnink: #3d2e00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c1216; --ink: #f2f6f8; --soft: #a9b7c1; --hair: #22303a; --link: #6fd6d2; --warn: #4a3a00; --warnink: #fff3c4; } }
+body { margin: 0 auto; max-width: 52rem; padding: 1rem; background: var(--bg); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
+a { color: var(--link); }
+header { display: flex; justify-content: space-between; gap: 1rem; }
+header a, nav a { display: inline-block; padding: 0.6rem 0; }
+.draft, mark { background: var(--warn); color: var(--warnink); }
+.draft { border: 2px solid currentColor; border-radius: 8px; padding: 0 1rem; margin: 1rem 0; }
+article + article { border-top: 2px solid var(--hair); margin-top: 3rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { border: 1px solid var(--hair); padding: 0.5rem; text-align: left; vertical-align: top; }
+.sign { margin: 1.4rem 0; }
+footer { border-top: 1px solid var(--hair); margin-top: 3rem; color: var(--soft); font-size: 0.9rem; }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+@media print { header, footer { display: none; } body { max-width: none; font-size: 11pt; } a { color: inherit; } article + article { break-before: page; } }
