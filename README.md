@@ -13,16 +13,45 @@
 </p>
 
 <p align="center">
+  <a href="#how-it-fits">How it fits</a> ·
   <a href="#build-and-run">Build and run</a> ·
-  <a href="https://github.com/contest-keeper/ck-forge/releases/latest">Download Keeper Forge</a> ·
+  <a href="https://github.com/contest-keeper/ck-forge/releases/tag/dev">Download Keeper Forge (preview)</a> ·
   <a href="https://github.com/contest-keeper">Contest Keeper</a>
 </p>
 
 The Contest Keeper website: a landing page with Windows and macOS download buttons for
 [Keeper Forge](https://github.com/contest-keeper/ck-forge), an appearance panel (look and theme) and a
-licences panel. Until a release is found, the buttons open the releases page.
+licences panel. Until a release is found, the buttons open the releases page. It is for visitors who want
+to install Keeper Forge. It is a work in progress.
 
 ![The landing page](docs/images/landing.png)
+
+## How it fits
+
+```mermaid
+flowchart LR
+    Forge["Keeper Forge"] -->|writes| Stick["USB stick<br/>Keeper OS + ck-agent"]
+    Forge -->|registers sticks| Hub["Keeper Hub"]
+    Stick -->|signed reports| Hub
+    Hub -->|commands| Stick
+    Stick -->|submissions| Judge["Judge<br/>Codeforces, vJudge"]
+    Judge -->|submission list| Hub
+```
+
+[Keeper Forge](https://github.com/contest-keeper/ck-forge) prepares the sticks,
+[Keeper OS](https://github.com/contest-keeper/ck-os) runs on them,
+[Keeper Hub](https://github.com/contest-keeper/ck-hub) collects what they report and compares it with
+the judge. They share the code in [ck-protocol](https://github.com/contest-keeper/ck-protocol); the Hub is
+deployed with [ck-infra](https://github.com/contest-keeper/ck-infra).
+
+## Where a download comes from
+
+```mermaid
+flowchart LR
+    Visitor["Visitor"] --> Site["Website"]
+    Site -->|develop site| Hub["Keeper Hub<br/>develop build"]
+    Site -->|public site| GitHub["ck-forge release<br/>on GitHub"]
+```
 
 ## Build and run
 
@@ -48,6 +77,12 @@ A merge to `develop` deploys the develop site. The public site is meant to be pu
 deploy is paused for now: the Pages workflow runs only by hand.
 The infrastructure for the develop site is in [ck-infra](https://github.com/contest-keeper/ck-infra)
 (`infra/website`).
+
+## Known limits
+
+- The public site is not published yet.
+- The tagged Forge releases have no files, so a public build would currently link to files that do not
+  exist. Until that is fixed, only the develop preview can be downloaded.
 
 ## Test
 
