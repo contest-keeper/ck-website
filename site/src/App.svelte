@@ -14,10 +14,10 @@
     ? '/downloads/forge/latest.json'
     : 'https://api.github.com/repos/contest-keeper/ck-forge/releases/latest';
   const HUB = import.meta.env.VITE_HUB_URL?.trim().replace(/\/+$/, '');
-  // The installer keeps this name in every release, so this link always gives the newest one.
-  const INSTALLER = DEV
-    ? `${HUB}/download/forge`
-    : `${RELEASES}/latest/download/keeper-forge-setup-x64.exe`;
+  // Both files keep their names in every release, so these links always give the newest ones.
+  const WINDOWS_ASSET = 'keeper-forge-setup-x64.exe';
+  const MAC_ASSET = 'keeper-forge-macos-universal.dmg';
+  const INSTALLER = DEV ? `${HUB}/download/forge` : `${RELEASES}/latest/download/${WINDOWS_ASSET}`;
 
   let licences;
   let licencesOpen = $state(false);
@@ -77,13 +77,9 @@
     if (settingsOpen && !event.target.closest('#appearance, .sbt')) closeSettings(false);
   }
 
-  // The macOS build keeps this name in every release, like the Windows installer does.
-  const MAC_ASSET = 'keeper-forge-macos-universal.dmg';
-
   let release = $state('Latest release');
-  // Until a release exists the buttons open the releases page instead of a missing file. The macOS button
-  // stays on that page until a release really carries a macOS file: the develop channel goes through the
-  // Hub, whose pipeline puts the disk image on Azure, and not every release has one.
+  // A button opens the releases page instead of a missing file: until the latest release really carries its
+  // file (a release can be published with none). The develop channel goes through the Hub instead.
   let download = $state(RELEASES);
   let downloadMac = $state(RELEASES);
 
@@ -97,11 +93,10 @@
       const tag = DEV ? json.version : json.tag_name;
       if (typeof tag === 'string' && /^[\w .+-]{1,40}$/.test(tag)) {
         release = DEV ? `Develop build ${tag}` : `Latest release ${tag}`;
-        download = INSTALLER;
+        const has = (name) => json.assets?.some((asset) => asset?.name === name);
+        if (DEV || has(WINDOWS_ASSET)) download = INSTALLER;
         if (DEV) downloadMac = `${HUB}/download/forge/macos`;
-        if (!DEV && json.assets?.some((asset) => asset?.name === MAC_ASSET)) {
-          downloadMac = `${RELEASES}/latest/download/${MAC_ASSET}`;
-        }
+        if (!DEV && has(MAC_ASSET)) downloadMac = `${RELEASES}/latest/download/${MAC_ASSET}`;
       }
     } catch {
       /* keep the plain text */
