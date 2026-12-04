@@ -4,7 +4,7 @@
   import { releaseDownloads } from './downloads.js';
 
   // Change these in one place.
-  const HOLDER = 'Robert Popa';
+  const HOLDER = 'Contest Keeper';
   const YEARS = '2026';
   const RELEASES = 'https://github.com/contest-keeper/ck-forge/releases';
   // The develop site links to the latest develop build through the Hub, which sends visitors to a short-lived
