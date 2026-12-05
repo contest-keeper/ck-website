@@ -14,9 +14,12 @@ concurrency:
 
 jobs:
   common:
-    uses: contest-keeper/.github/.github/workflows/common-ci.yml@8fbe95f9a4f5d61ac65d8eb046f142b371db790e # main
+    uses: contest-keeper/.github/.github/workflows/common-ci.yml@91a3c18f38f2253a76bd9d892b30edefa5cbb4df # main
   site:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -28,8 +31,17 @@ jobs:
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-        working-directory: site
-      - run: pnpm build
-        working-directory: site
-      - run: pnpm test
-        working-directory: site
+      - name: Run build and tests in parallel
+        run: |
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          pnpm build >"$tmp/build.log" 2>&1 &
+          p_build=$!
+          pnpm test >"$tmp/test.log" 2>&1 &
+          p_test=$!
+          rc=0
+          wait "$p_build" || rc=$?
+          cat "$tmp/build.log"
+          wait "$p_test" || rc=$?
+          cat "$tmp/test.log"
+          exit "$rc"

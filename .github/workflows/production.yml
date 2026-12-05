@@ -33,10 +33,21 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
         working-directory: site
-      - run: pnpm build
+      - name: Build and test in parallel
         working-directory: site
-      - run: pnpm test
-        working-directory: site
+        run: |
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          pnpm build >"$tmp/build.log" 2>&1 &
+          p_build=$!
+          pnpm test >"$tmp/test.log" 2>&1 &
+          p_test=$!
+          rc=0
+          wait "$p_build" || rc=$?
+          cat "$tmp/build.log"
+          wait "$p_test" || rc=$?
+          cat "$tmp/test.log"
+          exit "$rc"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -47,7 +58,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@0cfedd7e6e76236288a1e0c35c4803374a0ed53f # develop
+    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@c35ca93e6ab5f57293b09328f901dc2b6b910458 # main
     secrets:
       cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     with:
