@@ -29,7 +29,8 @@ function promotion(head, headRepository) {
     BASE_REPOSITORY: 'contest-keeper/ck-website',
     HEAD_REPOSITORY: headRepository,
   };
-  return spawnSync('python3', ['-c', script], { env, encoding: 'utf8' }).status;
+  const run = spawnSync('python3', ['-c', script], { env, encoding: 'utf8' });
+  return run.error ? null : run.status;
 }
 
 test('only this repository\'s develop branch may be promoted to main', () => {
