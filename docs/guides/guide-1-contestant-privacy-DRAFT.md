@@ -74,6 +74,8 @@ Show you a message, lock the screen, shut the computer down, unlock the screen
 
 ### B.1 What is recorded or sent, and how long it is kept
 
+**Store.** Rows 3, 4, 5, 6 and 9 were read from the PostgreSQL store (migrations, `REVOKE UPDATE, DELETE`, upsert of the latest heartbeat). The hosted Hub now uses Cosmos DB (row 11). The append-only claims and the deletion paths were NOT re-read for the Cosmos store: re-verify each before this sheet is printed.
+
 Defaults come from `ck-protocol/crates/ck-protocol/src/recording.rs` (`Recording::default`): mode `low`, upload `keep`,
 `retention_days` none, start delay 60 s.
 
@@ -89,7 +91,7 @@ Defaults come from `ck-protocol/crates/ck-protocol/src/recording.rs` (`Recording
 | 8 | Enrolment | Stick id and the stick's secret token, sent once to the Hub over https. Not personal data, but it identifies the stick. | Hub | Enrolment codes: codes older than 1 day (`KEEP_DAYS`) are deleted, but only when a new code is minted for that organization (`enrol.rs`). Stick record: until the stick is deleted (a tombstone with a blanked secret stays so the id cannot be reused). | `ck-os/crates/ck-agent-uplink/src/enrolment.rs`; `ck-hub/crates/ck-hub/src/enrol.rs` |
 | 9 | Judge submissions (only if the organizer follows a Codeforces contest on the Hub) | Handles, contest id, problem, submission id, time, read from Codeforces' public API, compared with the stick's events. | Hub table `judge_submissions` | Append-only (database refuses update and delete; `REVOKE UPDATE, DELETE` in the migration). There is no code path that deletes it: `delete_stick` (`postgres_store/store_impl.rs`) removes events, heartbeats, commands, recordings and expected configs but not this table. It is kept for the life of the database. (Fact only; no change proposed.) | `ck-hub/crates/ck-hub/migrations/0010_judge_submissions.sql`; `ck-hub/crates/ck-hub/src/watcher.rs` |
 | 10 | Hub request logs | A log line per heartbeat: time, outcome, stick id, sequence. No secret, signature or body. | Hub container log; optional file (`--log`) | Azure Log Analytics workspace keeps 30 days (`ck-infra/infra/azure/main.tf`). Whether the platform logs contestants' IP addresses: UNKNOWN (no code stores them; the hosting layer was not inspected). | `ck-hub/crates/ck-hub/src/hub.rs` (`record`) |
-| 11 | Database backup | All Hub tables | PostgreSQL flexible server | Backups kept 7 days (`backup_retention_days = 7`), so deleted data can persist up to 7 days. The Hub is moving to Cosmos DB (see memory note `hub-dev-on-cosmos`); I found no Cosmos code on `develop`, so retention there: UNKNOWN. | `ck-infra/infra/azure/main.tf` |
+| 11 | Database backup | All Hub tables | Cosmos DB (the hosted Hub moved from PostgreSQL) | Backups kept 7 days (`retention_in_hours = 168`), so deleted data can persist up to 7 days. Re-check against the live account before printing. | `ck-infra/infra/azure/cosmos.tf` |
 
 ### B.2 Who sees it
 
