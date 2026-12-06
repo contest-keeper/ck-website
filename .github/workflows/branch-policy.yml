@@ -30,7 +30,7 @@ jobs:
           # This repository is not versioned and has no release PR: only develop goes into main.
           allowed = head == "develop"
           if base == "main" and (not allowed or not same_repository):
-              print("::error::Only this repository's develop branch or its release PR may go into main.")
+              print("::error::Only this repository's develop branch may go into main.")
               sys.exit(1)
           print("Branch policy passed.")
           PY
