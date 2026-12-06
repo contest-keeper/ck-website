@@ -43,12 +43,6 @@ Part of Contest Keeper (github.com/contest-keeper). Read these before changing a
 
 ### Rules
 
-- Create work branches (`feature/`, `fix/`, `chore/`, `docs/`, `epic/`) from `develop`.
-  Open feature PRs into `develop`; only `develop` may be promoted to `main`.
-  Never commit directly to `main` or `develop`. Feature PRs use squash merges;
-  promotions into `main` use merge commits after all required checks pass.
-- Commit and PR titles: `type: lowercase imperative subject` (e.g. `feat: add ESP config reader`).
-- No `Co-Authored-By` trailers, "Generated with" lines or other tool attribution in commits or PRs.
-- Never store, log or send passwords, cookies, session ids or tokens. The user types credentials.
-- Ask before deleting, force pushing or anything that leaves this machine.
-- Skills: `/ck:commit-pr` to commit and open a PR (`/ck:next-step` needs a plan folder that this repository does not have).
+Branches, commit and PR titles and releases follow `CONTRIBUTING.md` of the `.github` repository; the secrets, attribution
+and "ask first" rules are in the house rules above. Only `develop` may be promoted to `main`, with a merge commit (not squash
+or rebase), and a merge to `main` deploys the public site after the `production` reviewer approves. Skill: `/ck:commit-pr` commits and opens a PR.
