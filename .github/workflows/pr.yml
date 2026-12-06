@@ -32,6 +32,8 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - name: Run build and tests in parallel
+        env:
+          CK_PYTHON_REQUIRED: '1'
         run: |
           tmp=$(mktemp -d)
           trap 'rm -rf "$tmp"' EXIT
