@@ -14,3 +14,12 @@ test('the release download links to SHA256SUMS.txt, which lists every file, and 
 test('the page names the attestation check', () => {
   assert.ok(app.includes('gh attestation verify'));
 });
+
+test('the licence text claims only what the build can show', () => {
+  // Nothing in CI compares a licence with an allow list, and the font is under the SIL Open Font Licence.
+  assert.ok(!/checked on every change/.test(app));
+  assert.ok(app.includes('Open Font Licence'));
+  // Two packages have no licence file, so the generated file holds their licence names only.
+  assert.ok(!/the texts are in the\s+file linked below/.test(app));
+  assert.match(app, /the licence information is in the\s+file linked below/);
+});
