@@ -1,7 +1,7 @@
 # Guide 4 (DRAFT): developer index
 
 Status: DRAFT, 2026-12-02. Not committed. Index only: it links the repo docs instead of copying them. Paths are
-relative to `D:\contest-keeper`, except in the table below, where a path with no repo prefix (for example `docs/testing.md`) is relative to the repo in that row. Read from the code and READMEs of `develop`.
+relative to `D:\contest-keeper`, except in the table below, where a path with no repo prefix (for example `docs/testing.md`) is relative to the repo in that row. Read from the code and READMEs of `develop`. Parts predate two changes: the hosted Hub now stores data in Cosmos DB (PostgreSQL commands below are for the older store and the local test database), and the released Forge window is the egui one (`app-egui/`), not the Tauri window. Check each repo's README before trusting a command.
 
 ## What the product is
 
