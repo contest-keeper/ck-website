@@ -45,6 +45,11 @@ test('hostile and plaintext non-local VITE_HUB_URL values are rejected in all mo
     'https://user:pass@hub.example.com',
     'https://hub.example.com?next=evil',
     'https://hub.example.com#frag',
+    'https://hub.example.com?',
+    'https://hub.example.com#',
+    'https:hub.example.com',
+    'https:/hub.example.com',
+    ' https://hub.example.com ',
     'https://hub\n.example.com',
   ];
 
