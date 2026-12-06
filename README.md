@@ -73,22 +73,22 @@ The build reads two variables:
 
 ## Deploy
 
-A merge to `develop` deploys the develop site. The public site is meant to be published to GitHub Pages when `develop` is promoted to `main`, but that
-deploy is paused for now: the Pages workflow runs only by hand.
-The infrastructure for the develop site is in [ck-infra](https://github.com/contest-keeper/ck-infra)
-(`infra/website`).
+A merge to `develop` builds the site and deploys it to the develop site (`develop.yml`). Promoting `develop` to `main`
+deploys the public site, https://contestkeeper.com (`production.yml`), after the reviewer of the `production`
+environment approves. Both use `deploy-website.yml` of [ck-infra](https://github.com/contest-keeper/ck-infra), which
+makes a storage account static website (`infra/website`) behind a Cloudflare Worker. This repository has no release PR and no version.
 
 ## Known limits
 
-- The public site is not published yet.
-- The tagged Forge releases have no files, so a public build would currently link to files that do not
-  exist. Until that is fixed, only the develop preview can be downloaded.
+- The public site links the latest Forge release on GitHub. If a release lacks a file, the button opens the releases page.
+- The legal pages are drafts that no lawyer has reviewed, and some blanks (production hosting region, provider details)
+  are still marked `[TO FILL]`.
 
 ## Test
 
 ```sh
 cd site
-pnpm test     # checks the licence classification, the content security policy and the checksum link
+pnpm test     # checks the licence classification, the content security policy, the legal pages and the checksum link
 pnpm preview  # serves the built site to look at it
 ```
 
