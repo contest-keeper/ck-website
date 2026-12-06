@@ -186,7 +186,7 @@
         <p>
           Contest Keeper (Forge, Hub, the agent and this site) is licensed under the
           <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The code we depend on uses
-          permissive licences (MIT, Apache-2.0, BSD, ISC) and the SIL Open Font Licence for the font; the texts are in the
+          permissive licences (MIT, Apache-2.0, BSD, ISC) and the SIL Open Font Licence for the font; the licence information is in the
           file linked below.
         </p>
         <p>
