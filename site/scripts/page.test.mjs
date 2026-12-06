@@ -23,3 +23,8 @@ test('the licence text claims only what the build can show', () => {
   assert.ok(!/the texts are in the\s+file linked below/.test(app));
   assert.match(app, /the licence information is in the\s+file linked below/);
 });
+
+test('the page warns that a build may be unsigned', () => {
+  // ck-forge signs and notarises only when the pipeline has the credentials (its README, "Known limits").
+  assert.ok(app.includes('SmartScreen') && app.includes('Gatekeeper'));
+});
