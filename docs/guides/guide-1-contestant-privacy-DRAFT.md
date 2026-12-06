@@ -74,6 +74,8 @@ Show you a message, lock the screen, shut the computer down, unlock the screen
 
 ### B.1 What is recorded or sent, and how long it is kept
 
+**Store.** Rows 3, 4, 5, 6 and 9 were read from the PostgreSQL store (migrations, `REVOKE UPDATE, DELETE`, upsert of the latest heartbeat). The hosted Hub now uses Cosmos DB (row 11). The append-only claims and the deletion paths were NOT re-read for the Cosmos store: re-verify each before this sheet is printed.
+
 Defaults come from `ck-protocol/crates/ck-protocol/src/recording.rs` (`Recording::default`): mode `low`, upload `keep`,
 `retention_days` none, start delay 60 s.
 
