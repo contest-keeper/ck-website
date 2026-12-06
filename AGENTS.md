@@ -1,12 +1,11 @@
 # ck-website
 
-Website and documentation; also holds the plan (plan/) and decision records (decisions/).
+Website and documentation.
 
 Part of Contest Keeper (github.com/contest-keeper). Read these before changing anything:
 
 - Code conventions: https://github.com/contest-keeper/.github/tree/main/conventions
 - Branches, commits, PRs, releases: https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md
-- The plan and shared context: `plan/` in the ck-website repository (`plan/context.md` first)
 
 <!-- ck-house-rules:start -->
 ## House rules
