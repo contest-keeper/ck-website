@@ -33,7 +33,12 @@ function promotion(head, headRepository) {
   return run.error ? null : run.status;
 }
 
-test('only this repository\'s develop branch may be promoted to main', () => {
+test('only this repository\'s develop branch may be promoted to main', (t) => {
+  if (promotion('develop', 'contest-keeper/ck-website') === null) {
+    // A missing resource is a printed skip, and a failure where CI says it must exist (house rule 11).
+    assert.ok(!process.env.CK_PYTHON_REQUIRED, 'python3 is required here');
+    return t.skip('python3 not found');
+  }
   assert.equal(promotion('develop', 'contest-keeper/ck-website'), 0);
   assert.equal(promotion('develop', 'someone/ck-website'), 1, 'a fork named develop');
   assert.equal(promotion('release-please--branches--main', 'contest-keeper/ck-website'), 1);
