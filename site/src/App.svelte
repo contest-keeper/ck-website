@@ -167,6 +167,7 @@
           </div>
         </div>
         <span class="meta first"><span class="dot"></span>{release} &middot; free and open source</span>
+        <span class="meta faint">Builds may be unsigned: Windows SmartScreen or macOS Gatekeeper can warn before the app opens.</span>
         {#if !DEV}
           <span class="meta faint">To verify a download, run <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS.txt`}>SHA256SUMS.txt</a>. To also prove it was built by this project's pipeline, run <code>gh attestation verify &lt;file&gt; --repo contest-keeper/ck-forge</code></span>
         {/if}
