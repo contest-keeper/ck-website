@@ -36,3 +36,16 @@ test('the only address of the project in the legal pages is the support one', ()
 test('the landing page links to the privacy, terms, cookie and imprint pages', () => {
   for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`./legal/${slug}/`), slug);
 });
+
+test('the privacy notice says, in both languages, what a stick cannot guarantee', () => {
+  const html = readFileSync(new URL('privacy/index.html', root), 'utf8');
+  const ro = html.indexOf('<article id="ro"');
+  const [en, rom] = [html.slice(0, ro), html.slice(ro)];
+  // Holding a stick allows forged reports; a missing warning is not proof of fair play; the firmware advice.
+  for (const [text, parts] of [
+    [en, ['deliberate forgery by whoever holds the stick', 'No warning does not mean there was no cheating', 'firmware password']],
+    [rom, ['falsificare intenționată', 'Lipsa unui avertisment nu înseamnă că nu s-a fraudat', 'parolă de firmware']],
+  ]) {
+    for (const part of parts) assert.ok(text.includes(part), part);
+  }
+});
