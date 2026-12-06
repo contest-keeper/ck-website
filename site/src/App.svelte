@@ -185,14 +185,15 @@
       <div class="licbody">
         <p>
           Contest Keeper (Forge, Hub, the agent and this site) is licensed under the
-          <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The code we depend on is limited to
-          permissive licences (MIT, Apache-2.0, BSD, ISC), checked on every change.
+          <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The code we depend on uses
+          permissive licences (MIT, Apache-2.0, BSD, ISC) and the SIL Open Font Licence for the font; the licence information is in the
+          file linked below.
         </p>
         <p>
           Keeper OS is built from free software that runs as separate programs: the Linux kernel, the GNU tools, Squid,
           XFCE, Firefox, VSCodium, Code::Blocks and Geany. Their licences, mostly GPL, are kept inside the image. Every
-          image comes with a written offer of its source code, next to the download on your Hub. Proprietary software is
-          never part of a published image.
+          image comes with a written offer of its source code, next to the download on your Hub. We add no proprietary programs
+          to a published image; the base system may carry firmware files that its maintainers allow to be redistributed.
         </p>
         <p>
           <a href="THIRD-PARTY-LICENSES.txt">Licences of the packages this site is built from</a>. The Hub and Forge
