@@ -117,11 +117,11 @@ Defaults come from `ck-protocol/crates/ck-protocol/src/recording.rs` (`Recording
 - Defaults above are Forge/profile defaults. Each organizer can change mode, upload and retention
   (`ck-forge/ui` fields "Keep on the stick (days)", "Snapshot every (seconds)", "Start after (seconds)").
 
-### B.4 What the recording notice does not yet do
+### B.4 The recording indicator
 
-`sessions/plan-recording-indicator-2026-12-02.md`: today no on-screen indicator and no automatic recording sentence
-exist; the notice is only what the organizer writes in the welcome text. This sheet is therefore the only place
-the contestant is told, until that plan is built.
+The image adds a "Recording" item to the panel (`ck-os/image/keeper/add-recording-item.py`, `ck-recording-indicator`),
+and the contestant page on the website describes it. Whether an automatic recording sentence also appears on first login
+is not checked here; the sheet stays the main notice. Not tested on hardware.
 
 ### B.5 Open decisions for the user and the lawyer
 
