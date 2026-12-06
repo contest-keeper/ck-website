@@ -43,7 +43,7 @@
 </div>
 <p><b>Encrypted web traffic is opened on the stick.</b> The stick decrypts the https traffic to the sites the organizer allows, using a certificate made on that stick, to read the user name, submissions and web history above. Other sites are blocked. Passwords, cookies and session identifiers are not put into reports, but anything visible on the screen can appear in a recording or screenshot.</p>
 <p>Every member of the organization, including the lowest role (viewer), can see the data above and open recordings. Organizers can also lock the screen, unlock it, shut the computer down, start or stop recording and change the allowed sites.</p>
-<p>A mismatch between a judge's listing and a stick's reports is a warning for a person to check. The software takes no decision about a contestant by itself.</p>
+<p>A mismatch between a judge's listing and a stick's reports is a warning for a person to check. The software takes no decision about a contestant by itself. No warning does not mean there was no cheating: a contestant who never signs in on the stick, who works on another device or whose stick was tampered with may not be shown.</p>
 <h2>Data about Hub users (the operator is the controller)</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Proposed legal basis (GDPR art. 6(1))</th></tr>
 </thead>
@@ -94,10 +94,10 @@
 <ul><li>Hub passwords are hashed with Argon2id (at least 12 characters); failed sign-ins are limited.</li>
 <li>The session cookie cannot be read by scripts, is sent only over https and only from the Hub's own pages, and ends after 12 hours.</li>
 <li>Each organization's data is separated; members have the roles owner, admin or viewer. Platform staff of the app cannot open an organization's data; whoever administers the cloud account technically could.</li>
-<li>Sticks sign what they send with their own secret; reports are chained so gaps and changes show; commands to sticks are signed and expire.</li>
+<li>Sticks sign what they send with their own secret; reports are chained so gaps and changes show; commands to sticks are signed and expire. The signing secret is stored on the stick, so this shows accidental and network changes, not a deliberate forgery by whoever holds the stick.</li>
 <li>In the hosted setup: https only; the database accepts only the Hub's cloud identity, not account keys; recordings are in private storage reached with short-lived signed links.</li>
 <li>A Wi-Fi password is kept by the Hub only if the Hub has an encryption key, and then encrypted (AES-256-GCM).</li>
-<li>On the stick, recordings are in a folder only the administrator account can read, and the traffic certificate is made on the stick, lasts 60 days and its key stays there. <b>Keeper OS does not encrypt the stick:</b> anyone holding it can read its contents on another computer. Keep sticks under control.</li>
+<li>On the stick, recordings are in a folder only the administrator account can read, and the traffic certificate is made on the stick, lasts 60 days and its key stays there. <b>Keeper OS does not encrypt the stick:</b> anyone holding it can read its contents on another computer. Keep sticks under control. Whoever holds a stick can also read its signing secret and send false reports from another computer; the Hub notices only some of these cases (two places at once, gaps in the reports). Organizers should set a firmware password and lock the boot order on the contest computers.</li>
 </ul>
 <h2>Changes</h2>
 <p>Version 0.1 (draft). No effective date until published.</p>
@@ -127,7 +127,7 @@
 </div>
 <p><b>Traficul web criptat este deschis pe stick.</b> Stick-ul decriptează traficul https către site-urile permise de organizator, cu un certificat creat pe acel stick, pentru a citi numele de utilizator, soluțiile trimise și istoricul de mai sus. Celelalte site-uri sunt blocate. Parolele, cookie-urile și identificatorii de sesiune nu sunt puse în rapoarte, dar tot ce se vede pe ecran poate apărea într-o înregistrare sau captură.</p>
 <p>Orice membru al organizației, inclusiv cu rolul cel mai mic (vizualizator), vede datele de mai sus și poate deschide înregistrările. Organizatorii pot și bloca sau debloca ecranul, opri calculatorul, porni sau opri înregistrarea și schimba site-urile permise.</p>
-<p>O nepotrivire între lista arbitrului online și rapoartele unui stick este un avertisment pe care îl verifică un om. Programul nu ia singur nicio decizie despre un concurent.</p>
+<p>O nepotrivire între lista arbitrului online și rapoartele unui stick este un avertisment pe care îl verifică un om. Programul nu ia singur nicio decizie despre un concurent. Lipsa unui avertisment nu înseamnă că nu s-a fraudat: un concurent care nu se autentifică pe stick, lucrează pe alt dispozitiv sau al cărui stick a fost modificat poate să nu apară.</p>
 <h2>Datele utilizatorilor Hub (operator: furnizorul serviciului)</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Scop</th><th scope="col">Temei propus (art. 6 alin. (1) RGPD)</th></tr>
 </thead>
@@ -178,10 +178,10 @@
 <ul><li>Parolele din Hub sunt stocate ca hash Argon2id (minimum 12 caractere); încercările eșuate sunt limitate.</li>
 <li>Cookie-ul de sesiune nu poate fi citit de scripturi, se trimite doar prin https și doar din paginile Hub-ului și expiră după 12 ore.</li>
 <li>Datele fiecărei organizații sunt separate; rolurile sunt proprietar, administrator, vizualizator. Personalul platformei nu poate deschide din aplicație datele unei organizații; cine administrează contul de cloud ar putea tehnic.</li>
-<li>Stick-urile semnează ce trimit cu un secret propriu; rapoartele sunt înlănțuite, ca să se vadă lipsurile și modificările; comenzile sunt semnate și expiră.</li>
+<li>Stick-urile semnează ce trimit cu un secret propriu; rapoartele sunt înlănțuite, ca să se vadă lipsurile și modificările; comenzile sunt semnate și expiră. Secretul de semnare este păstrat pe stick, deci aceasta arată modificările accidentale și cele din rețea, nu o falsificare intenționată de către cine ține stick-ul.</li>
 <li>În varianta găzduită: doar https; baza de date acceptă numai identitatea de cloud a Hub-ului, nu chei de cont; înregistrările sunt în stocare privată, accesată prin linkuri semnate de scurtă durată.</li>
 <li>Parola Wi-Fi este păstrată de Hub doar dacă acesta are o cheie de criptare, și atunci criptată (AES-256-GCM).</li>
-<li>Pe stick, înregistrările sunt într-un dosar citibil doar de administrator, iar certificatul pentru trafic este creat pe stick, durează 60 de zile și cheia rămâne acolo. <b>Keeper OS nu criptează stick-ul:</b> cine îl are îi poate citi conținutul pe alt calculator. Păstrați stick-urile sub control.</li>
+<li>Pe stick, înregistrările sunt într-un dosar citibil doar de administrator, iar certificatul pentru trafic este creat pe stick, durează 60 de zile și cheia rămâne acolo. <b>Keeper OS nu criptează stick-ul:</b> cine îl are îi poate citi conținutul pe alt calculator. Păstrați stick-urile sub control. Cine ține un stick îi poate citi și secretul de semnare și poate trimite rapoarte false de pe alt calculator; Hub-ul observă doar o parte din aceste cazuri (două locuri în același timp, goluri în rapoarte). Organizatorii ar trebui să seteze o parolă de firmware și să blocheze ordinea de pornire pe calculatoarele concursului.</li>
 </ul>
 <h2>Modificări</h2>
 <p>Versiunea 0.1 (proiect). Fără dată de intrare în vigoare până la publicare.</p>
