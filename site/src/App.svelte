@@ -208,6 +208,6 @@
       <a href="./legal/cookies/">Cookies</a>
       <a href="./legal/imprint/">Legal notice</a>
     </nav>
-    <span>Copyright &copy; {YEARS} {HOLDER}</span>
+    <p class="copy">Copyright &copy; {YEARS} {HOLDER}</p>
   </footer>
 </div>
