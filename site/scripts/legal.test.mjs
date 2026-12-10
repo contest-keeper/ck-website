@@ -62,6 +62,6 @@ test('no legal page publishes the house number of the correspondence address', (
   for (const slug of SLUGS) {
     const html = readFileSync(new URL(`${slug}/index.html`, root), 'utf8');
     // "Legea nr. 506/2004" is a law citation and stays: only "nr. 5" not followed by a digit, or "Tuculescu nr", is the number.
-    assert.ok(!/Tuculescu\s+nr|nr\.\s*5(?!\d)/i.test(html), `${slug}: house number published`);
+    assert.ok(!/Tuculescu[\s,.]*(nr|no)?\.?\s*\d|nr\.\s*5(?!\d)/i.test(html), `${slug}: house number published`);
   }
 });
