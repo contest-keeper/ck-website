@@ -113,7 +113,7 @@ Defaults come from `ck-protocol/crates/ck-protocol/src/recording.rs` (`Recording
 
 - "No camera, no sound": `ck-recorder` only uses `ffmpeg -f x11grab`. Not tested on hardware.
 - "No keystroke log": none found in `ck-os`, `ck-protocol`. Absence of code is not proof.
-- Device reporting: new images send the Hub a list of the devices the laptop's operating system sees (USB, storage, 
+- Device reporting: new images send the Hub a list of the devices the laptop's operating system sees (USB, storage,
   network, Bluetooth, input, displays) with a timestamped history. Serial numbers and MAC addresses are sent only as
   salted hashes. Forge also reports a SHA-256 of the **USB stick's** serial and size (`ck-hub` `Hardware`).
   Limits to state: the list shows what the booted system can see, so a modified unprotected image can omit or misreport
