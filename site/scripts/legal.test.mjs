@@ -71,3 +71,12 @@ test('no legal page names the internal key org-data-kek', () => {
     assert.ok(!readFileSync(new URL(`${slug}/index.html`, root), 'utf8').includes('org-data-kek'), `${slug}: internal key name published`);
   }
 });
+
+test('no legal page carries internal notes for us or the lawyer', () => {
+  // ".md" is not listed: licences.md in terms 1.2 is a public file name.
+  const markers = ['Implementation note', 'Lawyer review', 'Notă de implementare', 'Notă pentru avocat', 'records-of-processing', 'sessions/', 'TODO', 'for the reviewing'];
+  for (const slug of SLUGS) {
+    const html = readFileSync(new URL(`${slug}/index.html`, root), 'utf8');
+    for (const m of markers) assert.ok(!html.includes(m), `${slug}: internal note "${m}" published`);
+  }
+});
