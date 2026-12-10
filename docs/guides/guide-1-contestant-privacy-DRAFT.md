@@ -113,9 +113,14 @@ Defaults come from `ck-protocol/crates/ck-protocol/src/recording.rs` (`Recording
 
 - "No camera, no sound": `ck-recorder` only uses `ffmpeg -f x11grab`. Not tested on hardware.
 - "No keystroke log": none found in `ck-os`, `ck-protocol`. Absence of code is not proof.
-- The stick sends no laptop hardware inventory: the only hardware read found is the OEM string check for test
-  machines (`ck-os/crates/ck-agent/src/self_test.rs`). Forge reports a SHA-256 of the **USB stick's** serial and size
-  to the Hub (`ck-hub` `Hardware`), not the laptop's.
+- Device reporting: new images send the Hub a list of the devices the laptop's operating system sees (USB, storage, 
+  network, Bluetooth, input, displays) with a timestamped history. Serial numbers and MAC addresses are sent only as
+  salted hashes. Forge also reports a SHA-256 of the **USB stick's** serial and size (`ck-hub` `Hardware`).
+  Limits to state: the list shows what the booted system can see, so a modified unprotected image can omit or misreport
+  devices; passive hardware such as an HDMI splitter, or equipment not connected to the laptop, is invisible; the Hub
+  shows how fresh each report is and flags a gap between a changed hash and its matching report; older images show
+  that device reporting is unavailable. Only the two existing controls (block Bluetooth, block other USB storage) restrict
+  anything; keyboards, mice and other devices behave as normal.
 - Defaults above are Forge/profile defaults. Each organizer can change mode, upload and retention
   (`ck-forge/ui` fields "Keep on the stick (days)", "Snapshot every (seconds)", "Start after (seconds)").
 
