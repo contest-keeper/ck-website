@@ -13,7 +13,15 @@ for (const slug of SLUGS) {
     const html = readFileSync(page, 'utf8');
     assert.match(html, /Content-Security-Policy" content="default-src 'none';/);
     assert.ok(!/unsafe-inline|unsafe-eval|<script|\sstyle=|\son\w+=/.test(html));
-    assert.ok(html.includes('lang="ro"'));
+    // One article per language, id equal to lang, and one header link per article (the CSS shows one at a time).
+    const ids = [...html.matchAll(/<article id="([^"]+)" lang="([^"]+)">/g)];
+    assert.ok(ids.length >= 2 && ids.every(([, id, lang]) => id === lang), `${slug}: article id and lang differ`);
+    assert.equal(html.match(/<article/g).length, ids.length, `${slug}: article without id and lang`);
+    const links = [...html.match(/<header>.*<\/header>/)[0].matchAll(/<a href="#([^"]+)" lang="([^"]+)">/g)];
+    assert.deepEqual(links.map((l) => [l[1], l[2]]), ids.map(([, id, lang]) => [id, lang]), `${slug}: header links`);
+    assert.equal(html.match(/class="draft"/g).length, ids.length, `${slug}: draft banner per article`);
+    const ro = html.slice(html.indexOf('<article id="ro"'), html.lastIndexOf('</article>'));
+    for (const [, href] of ro.matchAll(/href="(\.\.\/[a-z]+\/[^"]*)"/g)) assert.ok(href.endsWith('#ro') || /#[a-z-]+$/.test(href), `${slug}: Romanian link ${href} lacks a language anchor`);
     for (const [, href] of html.matchAll(/href="(\.[^"]*|#[^"]*)"/g)) {
       const [path, anchor] = href.split('#');
       let target = new URL(path || 'index.html', page);
