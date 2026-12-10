@@ -41,6 +41,10 @@ token, Hub session or the Wi-Fi password in a screenshot or the text (blur or us
 7. **Hub dashboard.** Filters: all, online, offline, needs a look, new, archived. A stick is online if it sent a
    heartbeat in the last 60 s. Commands: message, lock, unlock (only if the stick advertises it), shutdown.
    Recordings page (viewer role and up). Warnings are listed in guide 3.
+   **Devices** tab: each stick's latest device list, report time and freshness, and a timestamped history of additions,
+   removals and changed status. Limits: it shows what the booted OS sees (a modified unprotected image can omit or
+   misreport devices; passive hardware such as an HDMI splitter is invisible); it flags a missing or stale report and a
+   configured control that was not applied; older images show "device reporting unavailable".
 8. **After the contest.** Recordings: if upload was `keep` they are only on the stick (collection procedure
    UNKNOWN: write it after trying); if uploaded, the Hub deletes them 30 days after completion by default.
    Retire a stick's key (`hub retire`), archive sticks (7 or 30 days, then the Hub deletes the stick and its
