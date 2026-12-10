@@ -7,6 +7,7 @@ header { display: flex; justify-content: space-between; gap: 1rem; }
 header a, nav a { display: inline-block; padding: 0.6rem 0; }
 .draft, mark { background: var(--warn); color: var(--warnink); }
 .draft { border: 2px solid currentColor; border-radius: 8px; padding: 0 1rem; margin: 1rem 0; }
+article + article { border-top: 2px solid var(--hair); margin-top: 3rem; }
 /* One language at a time, no script: the article that is or holds the target, else #en. Browsers without :has() show all. */
 body:has(article:target, article :target) article:not(:target, :has(:target)), body:not(:has(article:target, article :target)) article:not(#en) { display: none; }
 .scroll { overflow-x: auto; }
