@@ -16,9 +16,12 @@
         <div class="draft" role="note"><p><b>Draft, not reviewed by a lawyer.</b> Do not rely on this text. It does not guarantee that any use of Contest Keeper complies with the law.</p></div>
         <h1>Privacy notice</h1>
         <p>This notice describes what Contest Keeper does with personal data. Contest Keeper is software: Keeper Forge (writes USB sticks), Keeper OS (the system on the stick), Keeper Hub (a web dashboard) and this website. It is written from the program code; it is not a statement that any use of it is lawful.</p>
-<h2>Who is responsible</h2>
-<p><b>For everything a contest stick reports or records</b>, the organizer of the contest (the school, club or other body that set it up) is the data controller. Ask the organizer first. Where the Keeper Hub is hosted by the operator named below, the operator processes that data for the organizer as a processor, under the <a href="../dpa/">data processing agreement</a>.</p>
-<p><b>For Hub user accounts, sign-in security, e-mail from the Hub and this website</b>, the operator is the controller: Contest Keeper (see the <a href="../imprint/">legal notice</a>), contact <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>. No data protection officer has been appointed; contact <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>.</p>
+<p><b>Version:</b> 0.1 (Draft — Pending Legal Review) | <b>Effective Date:</b> <mark>[YYYY-MM-DD]</mark><br>
+<b>Data Controller:</b> Robert-Andrei Popa (natural person operating the open-source Contest Keeper project, free pre-1.0 beta)<br>
+<b>Correspondence Address:</b> Strada Ion Tuculescu, Craiova, Dolj, 200746, Romania<br>
+<b>Privacy &amp; Security Contact:</b> <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a><br>
+<b>Data Protection Officer:</b> No DPO is appointed at this pre-1.0 beta stage; all privacy inquiries are handled via <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>.</p>
+<p><b>Scope note:</b> This notice covers personal data for which Robert-Andrei Popa acts as <b>Data Controller</b> (website visitors, organiser/judge Hub accounts, and support emails). For <b>contestant data</b> (screen recordings, proxy logs, submissions, and integrity signals), the relevant <b>Contest Organiser</b> is the Data Controller and Contest Keeper acts solely as Data Processor; see the Contestant Privacy Notice shown on the Keeper OS login screen.</p>
 <p>If an organizer runs its own copy of the Hub, the operator above processes none of that data.</p>
 <h2>Data from contest sticks (the organizer is the controller)</h2>
 <p>The organizer chooses the settings; the table gives the program's defaults. Nothing is sent to a Hub when the stick has no Hub address.</p>
@@ -38,6 +41,11 @@
 <p><b>Encrypted web traffic is opened on the stick.</b> The stick decrypts the https traffic to the sites the organizer allows, using a certificate made on that stick, to read the user name, submissions and web history above. Other sites are blocked. Passwords, cookies and session identifiers are not put into reports, but anything visible on the screen can appear in a recording or screenshot.</p>
 <p>Every member of the organization, including the lowest role (viewer), can see the data above and open recordings. Organizers can also lock the screen, unlock it, shut the computer down, start or stop recording and change the allowed sites.</p>
 <p>A mismatch between a judge's listing and a stick's reports is a warning for a person to check. The software takes no decision about a contestant by itself. No warning does not mean there was no cheating: a contestant who never signs in on the stick, who works on another device or whose stick was tampered with may not be shown.</p>
+<h2>1. Data We Collect, Purposes, and Legal Bases (GDPR Art. 6)</h2>
+<ul><li><b>Organiser &amp; Judge Hub Accounts (18+ only):</b> Name, email address, organisation role, authentication tokens, and TOTP status — processed to create, approve, and secure your Hub account and send transactional emails (invitations, confirmations, security alerts) based on <b>performance of a contract / requested service (Art. 6(1)(b))</b> and <b>legitimate interest in platform security (Art. 6(1)(f))</b>.</li>
+<li><b>Contract &amp; Compliance Logs:</b> Version, language, and timestamp of Terms of Service and DPA acceptance — processed for <b>contractual proof and legal accountability (Art. 6(1)(c) and Art. 6(1)(f))</b>.</li>
+<li><b>Website Visitors &amp; Security Logs:</b> IP address, request metadata, and security/rate-limiting telemetry handled by Cloudflare and Azure — processed for <b>legitimate interest in delivering and protecting the website and Hub (Art. 6(1)(f))</b>.</li>
+<li><b>Support &amp; Privacy Correspondence:</b> Emails sent to <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a> — processed to answer requests and comply with GDPR obligations (<b>Art. 6(1)(b), (c), and (f)</b>).</li></ul>
 <h2>Data about Hub users (the operator is the controller)</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Proposed legal basis (GDPR art. 6(1))</th></tr>
 </thead>
@@ -53,8 +61,12 @@
 <p>An account is needed to use the Hub; without an e-mail address and password none can be made. The organizer's own settings (contest profiles, wallpapers, files for the contestant's desktop, contest names, stick records with team, place and machine number, a hash of each USB disk's serial number and size with its last four characters) are processed for the organizer.</p>
 <p><b>Keeper Forge</b> keeps on the organizer's own computer: the list of sticks made (including each stick's secret), contest profiles, a plain log of steps, and the Hub sign-in in the Windows Credential Manager or macOS Keychain. It contacts GitHub to look for updates.</p>
 <p><b>This website</b> is static pages. When it looks up the latest release, your browser asks api.github.com, so GitHub receives your IP address. The hosting and proxy providers process your IP address to deliver the pages. See <a href="../cookies/">cookies</a>.</p>
-<h2>Recipients and transfers</h2>
-<p>Service providers are listed under <a href="../subprocessors/">sub-processors</a>. Codeforces, VJudge and any other allowed site receive the contestant's traffic because the contestant uses them; if the organizer follows a contest, the Hub also asks Codeforces or VJudge about the handles seen. Data may be processed outside the European Economic Area by some providers. The development (preview) Hub runs in Microsoft Azure, Sweden Central; production hosting region: <mark>[TO FILL]</mark>. For transfers, Microsoft states it uses the European Commission's 2021 Standard Contractual Clauses and is certified to the EU-U.S. Data Privacy Framework; Cloudflare and GitHub state they rely on that Framework and on Standard Contractual Clauses. Sources are on the <a href="../subprocessors/">sub-processors</a> page.</p>
+<h2>2. Recipients and International Transfers</h2>
+<p>We do not sell personal data or run third-party advertising trackers. We use the following service providers:</p>
+<ul><li><b>Microsoft Azure (EEA — Sweden Central; Communication Services — Europe):</b> Hosting, database, key management, logging, and transactional email. Governed by Microsoft's Products and Services DPA (EU Data Boundary, EU-US Data Privacy Framework, and 2021 EU Standard Contractual Clauses).</li>
+<li><b>Cloudflare, Inc.:</b> Website proxy, CDN, and Worker delivery fronting <code>contestkeeper.com</code>. Governed by Cloudflare's Customer DPA (EU-US Data Privacy Framework and 2021 EU Standard Contractual Clauses).</li></ul>
+<ul><li><b>GitHub:</b> When you open the home page of this website, your browser asks api.github.com for the latest release, so GitHub receives your IP address. Plain links to our repositories send nothing until you click them.</li></ul>
+<p>Codeforces, VJudge and any other allowed site receive the contestant's traffic because the contestant uses them; if the organizer follows a contest, the Hub also asks Codeforces or VJudge about the handles seen.</p>
 <h2 id="retention">How long data is kept</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Data</th><th scope="col">Kept for</th></tr>
 </thead>
@@ -72,18 +84,18 @@
 <tr><td>Database backups</td><td>7 days; deleted data can remain in them for that long.</td></tr>
 <tr><td>Reports waiting while the Hub is unreachable (only if that queue is switched on)</td><td>At most 14 days.</td></tr>
 <tr><td>Other data on the stick</td><td>Copies of up to 20,000 sent reports and 200 refused ones, the newest 200 messages, and the system's own web and system logs. A “team reset” removes the contestant account, messages and names, but <b>not</b> recordings, report copies or logs. Rewriting the stick replaces its contents; this is not a promise of secure erasure.</td></tr>
+<tr><td>Support e-mails and records of acceptance of the terms and the agreement</td><td>Up to 3 years after the request is closed or the account ends.</td></tr>
 </tbody>
 </table>
 </div>
-<h2 id="rights">Your rights and how to use them</h2>
-<p>You can ask for access to your data, a copy, correction, deletion, restriction, portability, and you can object to processing based on legitimate interests or a public task. Where processing relies on consent you can withdraw it at any time; that does not affect what was done before. Some rights have conditions and exceptions.</p>
+<h2 id="rights">4. Your GDPR Rights</h2>
+<p>You have the right to request <b>access</b>, <b>rectification</b>, <b>erasure</b>, <b>restriction of processing</b>, <b>data portability</b>, and <b>objection</b> (where processing relies on legitimate interest) by emailing <b>support@contestkeeper.com</b>. We respond within one month. You also have the right to lodge a complaint with the Romanian supervisory authority (<b>ANSPDCP</b>, B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, 010336 Bucharest, <a href="https://www.dataprotection.ro">https://www.dataprotection.ro</a>) or your local EU authority.</p>
 <ul><li>Contest data: ask the organizer. The operator helps the organizer as processor.</li>
 <li>Hub account and website: ask <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>.</li>
 <li>A parent or guardian can ask for a child, and may be asked to show who they are.</li>
 <li>The answer is due within one month; it can be extended by two more months for complex requests, and you must be told.</li>
 <li>The software has no self-service export or deletion of one person's data. Requests are handled by hand, and some data can only be removed together with the whole stick.</li>
 </ul>
-<p>You can complain to the Romanian supervisory authority, ANSPDCP (B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, 010336 București, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>), or to the authority where you live or work, and you can go to court.</p>
 <h2 id="security">Security measures</h2>
 <ul><li>Hub passwords are hashed with Argon2id (at least 12 characters); failed sign-ins are limited.</li>
 <li>The session cookie cannot be read by scripts, is sent only over https and only from the Hub's own pages, and ends after 12 hours.</li>
@@ -93,17 +105,18 @@
 <li>A Wi-Fi password is kept by the Hub only if the Hub has an encryption key, and then encrypted (AES-256-GCM).</li>
 <li>On the stick, recordings are in a folder only the administrator account can read, and the traffic certificate is made on the stick, lasts 60 days and its key stays there. <b>Keeper OS does not encrypt the stick:</b> anyone holding it can read its contents on another computer. Keep sticks under control. Whoever holds a stick can also read its signing secret and send false reports from another computer; the Hub notices only some of these cases (two places at once, gaps in the reports). Organizers should set a firmware password and lock the boot order on the contest computers.</li>
 </ul>
-<h2>Changes</h2>
-<p>Version 0.1 (draft). No effective date until published.</p>
 
       </article>
       <article id="ro" lang="ro">
         <div class="draft" role="note"><p><b>Proiect, nerevizuit de un jurist.</b> Nu vă bazați pe acest text. El nu garantează că o utilizare a Contest Keeper respectă legea.</p></div>
         <h1>Notă de informare privind datele personale</h1>
         <p>Această notă descrie ce face Contest Keeper cu datele personale. Contest Keeper este software: Keeper Forge (scrie stick-uri USB), Keeper OS (sistemul de pe stick), Keeper Hub (panou web) și acest site. Textul este scris pe baza codului programului; nu afirmă că o anumită utilizare este legală.</p>
-<h2>Cine răspunde</h2>
-<p><b>Pentru tot ce raportează sau înregistrează un stick de concurs</b>, operatorul de date este organizatorul concursului (școala, clubul sau altă entitate care l-a pregătit). Întrebați mai întâi organizatorul. Când Keeper Hub este găzduit de entitatea numită mai jos, aceasta prelucrează datele pentru organizator, ca persoană împuternicită, conform <a href="../dpa/#ro">acordului de prelucrare</a>.</p>
-<p><b>Pentru conturile din Hub, securitatea autentificării, e-mailurile trimise de Hub și acest site</b>, operatorul de date este furnizorul serviciului: Contest Keeper (vezi <a href="../imprint/#ro">informațiile legale</a>), contact <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>. Nu a fost desemnat un responsabil cu protecția datelor; contactați <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>.</p>
+<p><b>Versiune:</b> 0.1 (Proiect — în curs de revizuire juridică) | <b>Data intrării în vigoare:</b> <mark>[AAAA-LL-ZZ]</mark><br>
+<b>Operator de date:</b> Robert-Andrei Popa (persoană fizică care operează proiectul open-source Contest Keeper, versiune beta pre-1.0 gratuită)<br>
+<b>Adresă de corespondență:</b> Strada Ion Tuculescu, Craiova, Dolj, 200746, România<br>
+<b>Contact confidențialitate și securitate:</b> <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a><br>
+<b>Responsabil cu protecția datelor (DPO):</b> Nu a fost desemnat un DPO în această etapă beta pre-1.0; solicitările sunt gestionate la <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>.</p>
+<p><b>Domeniu de aplicare:</b> Această notă privește datele pentru care Robert-Andrei Popa acționează ca <b>Operator de date</b> (vizitatori ai site-ului, conturi de organizatori și membri ai juriului în Hub, corespondență de suport). Pentru <b>datele concurenților</b> (înregistrări de ecran, jurnale proxy, submisii, semnale de integritate), <b>Organizatorul concursului</b> este Operatorul de date, iar Contest Keeper acționează exclusiv ca Persoană împuternicită; consultați Nota de informare afișată pe ecranul Keeper OS.</p>
 <p>Dacă organizatorul rulează propria copie a Hub-ului, furnizorul de mai sus nu prelucrează acele date.</p>
 <h2>Datele de pe stick-urile de concurs (operator: organizatorul)</h2>
 <p>Organizatorul alege setările; tabelul arată valorile implicite. Dacă stick-ul nu are adresa unui Hub, nu se trimite nimic.</p>
@@ -123,6 +136,11 @@
 <p><b>Traficul web criptat este deschis pe stick.</b> Stick-ul decriptează traficul https către site-urile permise de organizator, cu un certificat creat pe acel stick, pentru a citi numele de utilizator, soluțiile trimise și istoricul de mai sus. Celelalte site-uri sunt blocate. Parolele, cookie-urile și identificatorii de sesiune nu sunt puse în rapoarte, dar tot ce se vede pe ecran poate apărea într-o înregistrare sau captură.</p>
 <p>Orice membru al organizației, inclusiv cu rolul cel mai mic (vizualizator), vede datele de mai sus și poate deschide înregistrările. Organizatorii pot și bloca sau debloca ecranul, opri calculatorul, porni sau opri înregistrarea și schimba site-urile permise.</p>
 <p>O nepotrivire între lista arbitrului online și rapoartele unui stick este un avertisment pe care îl verifică un om. Programul nu ia singur nicio decizie despre un concurent. Lipsa unui avertisment nu înseamnă că nu s-a fraudat: un concurent care nu se autentifică pe stick, lucrează pe alt dispozitiv sau al cărui stick a fost modificat poate să nu apară.</p>
+<h2>1. Date colectate, scopuri și temeiuri legale (art. 6 RGPD)</h2>
+<ul><li><b>Conturi de organizatori și juriu (doar 18+):</b> Nume, adresă de email, rol în organizație, token-uri de autentificare și stare TOTP — prelucrate pentru crearea, aprobarea și securizarea contului și trimiterea email-urilor tranzacționale, în temeiul <b>executării contractului / serviciului solicitat (art. 6(1)(b))</b> și al <b>interesului legitim privind securitatea platformei (art. 6(1)(f))</b>.</li>
+<li><b>Jurnale de acceptare a termenilor:</b> Versiunea, limba și data acceptării Termenilor și a Acordului de prelucrare (DPA) — prelucrate pentru <b>dovada contractuală și obligații legale (art. 6(1)(c) și art. 6(1)(f))</b>.</li>
+<li><b>Vizitatori ai site-ului și jurnale de securitate:</b> Adresă IP și metadate HTTP procesate prin Cloudflare și Azure — prelucrate în baza <b>interesului legitim privind livrarea și securitatea site-ului și a Hub-ului (art. 6(1)(f))</b>.</li>
+<li><b>Suport și solicitări RGPD:</b> Email-uri transmise la <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a> — prelucrate pentru soluționarea cererilor și îndeplinirea obligațiilor legale (<b>art. 6(1)(b), (c) și (f)</b>).</li></ul>
 <h2>Datele utilizatorilor Hub (operator: furnizorul serviciului)</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Scop</th><th scope="col">Temei propus (art. 6 alin. (1) RGPD)</th></tr>
 </thead>
@@ -138,8 +156,12 @@
 <p>Pentru a folosi Hub-ul este nevoie de cont; fără adresă de e-mail și parolă contul nu poate fi creat. Setările organizatorului (profiluri de concurs, imagini de fundal, fișiere pentru desktopul concurentului, concursuri, evidența stick-urilor cu echipa, locul și numărul calculatorului, un hash al seriei și dimensiunii fiecărui disc USB cu ultimele patru caractere) sunt prelucrate pentru organizator.</p>
 <p><b>Keeper Forge</b> păstrează pe calculatorul organizatorului: lista stick-urilor create (inclusiv secretul fiecăruia), profilurile, un jurnal al pașilor și autentificarea la Hub în Windows Credential Manager sau macOS Keychain. Contactează GitHub pentru actualizări.</p>
 <p><b>Acest site</b> este format din pagini statice. Pentru a afla ultima versiune, browserul întreabă api.github.com, deci GitHub primește adresa IP. Furnizorii de găzduire și proxy prelucrează adresa IP pentru a livra paginile. Vezi <a href="../cookies/#ro">cookie-uri</a>.</p>
-<h2>Destinatari și transferuri</h2>
-<p>Furnizorii sunt enumerați la <a href="../subprocessors/#ro">subîmputerniciți</a>. Codeforces, VJudge și celelalte site-uri permise primesc traficul concurentului pentru că el le folosește; dacă organizatorul urmărește un concurs, Hub-ul întreabă și el Codeforces sau VJudge despre numele de utilizator văzute. Unii furnizori pot prelucra date în afara Spațiului Economic European. Hub-ul de dezvoltare (previzualizare) rulează în Microsoft Azure, Sweden Central; regiunea de găzduire pentru producție: <mark>[DE COMPLETAT]</mark>. Pentru transferuri, Microsoft declară că folosește Clauzele contractuale standard din 2021 ale Comisiei Europene și că este certificată în Cadrul de confidențialitate a datelor UE-SUA; Cloudflare și GitHub declară că se bazează pe acest cadru și pe Clauze contractuale standard. Sursele sunt la <a href="../subprocessors/#ro">subîmputerniciți</a>.</p>
+<h2>2. Destinatari și transferuri internaționale</h2>
+<p>Nu vindem date personale și nu utilizăm cookie-uri de publicitate sau urmărire. Utilizăm următorii furnizori:</p>
+<ul><li><b>Microsoft Azure (SEE — Sweden Central; Communication Services — Europa):</b> Găzduire, baze de date, gestionare chei, jurnale și email tranzacțional, în baza Microsoft Products and Services DPA (EU Data Boundary, EU-US Data Privacy Framework și Clauze Contractuale Standard 2021).</li>
+<li><b>Cloudflare, Inc.:</b> Proxy web, CDN și Worker pentru <code>contestkeeper.com</code>, în baza Cloudflare Customer DPA (EU-US Data Privacy Framework și Clauze Contractuale Standard 2021).</li></ul>
+<ul><li><b>GitHub:</b> Când deschideți pagina principală a site-ului, browserul dumneavoastră întreabă api.github.com care este ultima versiune, astfel că GitHub primește adresa dumneavoastră IP. Link-urile simple către depozitele noastre nu transmit nimic până nu le accesați.</li></ul>
+<p>Codeforces, VJudge și celelalte site-uri permise primesc traficul concurentului pentru că el le folosește; dacă organizatorul urmărește un concurs, Hub-ul întreabă și el Codeforces sau VJudge despre numele de utilizator văzute.</p>
 <h2 id="pastrare">Cât timp se păstrează datele</h2>
 <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Durata</th></tr>
 </thead>
@@ -157,18 +179,18 @@
 <tr><td>Copiile de siguranță ale bazei de date</td><td>7 zile; datele șterse pot rămâne în ele atât.</td></tr>
 <tr><td>Rapoarte în așteptare când Hub-ul nu răspunde (doar dacă această coadă este activată)</td><td>Cel mult 14 zile.</td></tr>
 <tr><td>Alte date de pe stick</td><td>Copii a cel mult 20.000 de rapoarte trimise și 200 refuzate, ultimele 200 de mesaje și jurnalele web și de sistem. „Resetarea echipei” șterge contul concurentului, mesajele și numele, dar <b>nu</b> înregistrările, copiile rapoartelor sau jurnalele. Rescrierea stick-ului înlocuiește conținutul; nu garantează ștergerea sigură.</td></tr>
+<tr><td>E-mailuri de suport și dovezi ale acceptării termenilor și acordului</td><td>Până la 3 ani după închiderea solicitării sau a contului.</td></tr>
 </tbody>
 </table>
 </div>
-<h2 id="drepturi">Drepturile dumneavoastră</h2>
-<p>Puteți cere acces la date, o copie, rectificare, ștergere, restricționare, portabilitate și vă puteți opune prelucrării bazate pe interes legitim sau pe o sarcină de interes public. Dacă prelucrarea se bazează pe consimțământ, îl puteți retrage oricând, fără efect asupra a ceea ce s-a făcut înainte. Unele drepturi au condiții și excepții.</p>
+<h2 id="drepturi">4. Drepturile dumneavoastră</h2>
+<p>Aveți dreptul de <b>acces</b>, <b>rectificare</b>, <b>ștergere</b>, <b>restricționare</b>, <b>portabilitate</b> și <b>opoziție</b>, adresându-vă la <b>support@contestkeeper.com</b> (răspuns în termen de o lună). De asemenea, puteți depune o plângere la <b>ANSPDCP</b> (B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, 010336 București, <a href="https://www.dataprotection.ro">https://www.dataprotection.ro</a>).</p>
 <ul><li>Datele de concurs: adresați-vă organizatorului. Furnizorul îl ajută, ca persoană împuternicită.</li>
 <li>Contul Hub și site-ul: <a href="mailto:support@contestkeeper.com">support@contestkeeper.com</a>.</li>
 <li>Un părinte sau tutore poate face cererea pentru un copil și i se poate cere să dovedească cine este.</li>
 <li>Răspunsul se dă în cel mult o lună; termenul se poate prelungi cu două luni pentru cereri complexe, iar dumneavoastră trebuie să fiți anunțat.</li>
 <li>Programul nu are export sau ștergere automată pentru datele unei singure persoane. Cererile se rezolvă manual, iar unele date se pot șterge doar împreună cu tot stick-ul.</li>
 </ul>
-<p>Puteți depune plângere la ANSPDCP (B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, 010336 București, <a href="https://www.dataprotection.ro">www.dataprotection.ro</a>) sau la autoritatea din locul unde locuiți ori lucrați și vă puteți adresa instanței.</p>
 <h2 id="securitate">Măsuri de securitate</h2>
 <ul><li>Parolele din Hub sunt stocate ca hash Argon2id (minimum 12 caractere); încercările eșuate sunt limitate.</li>
 <li>Cookie-ul de sesiune nu poate fi citit de scripturi, se trimite doar prin https și doar din paginile Hub-ului și expiră după 12 ore.</li>
@@ -178,8 +200,6 @@
 <li>Parola Wi-Fi este păstrată de Hub doar dacă acesta are o cheie de criptare, și atunci criptată (AES-256-GCM).</li>
 <li>Pe stick, înregistrările sunt într-un dosar citibil doar de administrator, iar certificatul pentru trafic este creat pe stick, durează 60 de zile și cheia rămâne acolo. <b>Keeper OS nu criptează stick-ul:</b> cine îl are îi poate citi conținutul pe alt calculator. Păstrați stick-urile sub control. Cine ține un stick îi poate citi și secretul de semnare și poate trimite rapoarte false de pe alt calculator; Hub-ul observă doar o parte din aceste cazuri (două locuri în același timp, goluri în rapoarte). Organizatorii ar trebui să seteze o parolă de firmware și să blocheze ordinea de pornire pe calculatoarele concursului.</li>
 </ul>
-<h2>Modificări</h2>
-<p>Versiunea 0.1 (proiect). Fără dată de intrare în vigoare până la publicare.</p>
 
       </article>
     </main>

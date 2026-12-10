@@ -15,12 +15,13 @@
       <article id="en" lang="en">
         <div class="draft" role="note"><p><b>Draft, not reviewed by a lawyer.</b> Do not rely on this text. It does not guarantee that any use of Contest Keeper complies with the law.</p></div>
         <h1>Sub-processors</h1>
+<p>Version 0.1 (draft). Effective date: <mark>[YYYY-MM-DD]</mark>.</p>
         <p>Providers used by the hosted setup, taken from its infrastructure code. Entities and transfer safeguards are as each provider's published terms stated them on 4 December 2026; a lawyer has not confirmed them, nor which Microsoft entity is party to the operator's agreement. Sources: <a href="https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA">Microsoft Products and Services DPA</a> (1 November 2026), <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare Customer DPA</a> (version 6.4), <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> (27 April 2026).</p>
 <div class="scroll"><table><thead><tr><th scope="col">Provider</th><th scope="col">Used for</th><th scope="col">Data</th><th scope="col">Where</th></tr>
 </thead>
-<tbody><tr><td>Microsoft Azure: Container Apps, Cosmos DB, Blob Storage, Key Vault, Log Analytics</td><td>Running the Hub, database and backups, recordings, logs</td><td>All Hub data</td><td>Development (preview) Hub: Sweden Central. Production: <mark>[TO FILL: Azure region]</mark>. Microsoft: 2021 Standard Contractual Clauses; EU-U.S. Data Privacy Framework</td></tr>
+<tbody><tr><td>Microsoft Azure <mark>[verify the Microsoft contracting entity on the Azure invoice]</mark>: Container Apps, Cosmos DB, Blob Storage, Key Vault, Log Analytics</td><td>Running the Hub, database and backups, recordings, logs</td><td>All Hub data</td><td>Production and development Hub: Sweden Central (EEA). Microsoft: 2021 Standard Contractual Clauses; EU-U.S. Data Privacy Framework</td></tr>
 <tr><td>Microsoft Azure Communication Services Email</td><td>Sending Hub e-mail</td><td>Recipient address and the message</td><td>Data location set to Europe</td></tr>
-<tr><td>Microsoft Azure Service Bus (only if the outage queue is switched on)</td><td>Holding stick reports while the Hub is unreachable</td><td>Stick reports</td><td>Development: Sweden Central. Production: <mark>[TO FILL: Azure region]</mark></td></tr>
+<tr><td>Microsoft Azure Service Bus (only if the outage queue is switched on)</td><td>Holding stick reports while the Hub is unreachable</td><td>Stick reports</td><td>Sweden Central (EEA)</td></tr>
 <tr><td>Microsoft Azure Storage (static website)</td><td>Hosting this website</td><td>Visitors' request data, such as IP address</td><td><mark>[TO FILL: Azure region]</mark></td></tr>
 <tr><td>Cloudflare</td><td>Proxy in front of this website; DNS records. Traffic to the Hub is not proxied through Cloudflare.</td><td>Website visitors' request data, such as IP address</td><td>Cloudflare, Inc. (United States), global network; EU-U.S. Data Privacy Framework, with the EU Standard Contractual Clauses as fallback</td></tr>
 <tr><td>GitHub (Microsoft group)</td><td>Source code and downloads; the website and Forge look up releases there</td><td>IP address of whoever asks</td><td>GitHub, Inc. or GitHub B.V.; Standard Contractual Clauses (decision 2021/914) and the EU-U.S. Data Privacy Framework</td></tr>
@@ -30,16 +31,19 @@
 <p>Codeforces, VJudge and other contest sites are not sub-processors: they are independent services the contestant uses, and the Hub reads their public listings when an organizer follows a contest.</p>
 <p>Changes are announced as the <a href="../dpa/">agreement</a> says.</p>
 
+<p><b>Notice of changes:</b> Contest organisers will receive at least <b>30 days' advance notice</b> before any new sub-processor is added for Contestant Data (for example, if Cloudflare is later placed in front of the Hub).</p>
+
       </article>
       <article id="ro" lang="ro">
         <div class="draft" role="note"><p><b>Proiect, nerevizuit de un jurist.</b> Nu vă bazați pe acest text. El nu garantează că o utilizare a Contest Keeper respectă legea.</p></div>
         <h1>Subîmputerniciți</h1>
+<p>Versiunea 0.1 (proiect). Data intrării în vigoare: <mark>[AAAA-LL-ZZ]</mark>.</p>
         <p>Furnizorii folosiți de varianta găzduită, preluați din codul de infrastructură. Entitățile și garanțiile de transfer sunt cele declarate în termenii publicați de fiecare furnizor la 4 decembrie 2026; un jurist nu le-a confirmat, nici ce entitate Microsoft este parte în contractul furnizorului. Surse: <a href="https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA">Microsoft Products and Services DPA</a> (1 noiembrie 2026), <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare Customer DPA</a> (versiunea 6.4), <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> (27 aprilie 2026).</p>
 <div class="scroll"><table><thead><tr><th scope="col">Furnizor</th><th scope="col">Folosit pentru</th><th scope="col">Date</th><th scope="col">Unde</th></tr>
 </thead>
-<tbody><tr><td>Microsoft Azure: Container Apps, Cosmos DB, Blob Storage, Key Vault, Log Analytics</td><td>Rularea Hub-ului, baza de date și copiile ei, înregistrările, jurnalele</td><td>Toate datele din Hub</td><td>Hub de dezvoltare (previzualizare): Sweden Central. Producție: <mark>[DE COMPLETAT: regiunea Azure]</mark>. Microsoft: Clauze contractuale standard 2021; Cadrul de confidențialitate a datelor UE-SUA</td></tr>
+<tbody><tr><td>Microsoft Azure <mark>[verificați entitatea Microsoft contractantă pe factura Azure]</mark>: Container Apps, Cosmos DB, Blob Storage, Key Vault, Log Analytics</td><td>Rularea Hub-ului, baza de date și copiile ei, înregistrările, jurnalele</td><td>Toate datele din Hub</td><td>Hub de producție și de dezvoltare: Sweden Central (SEE). Microsoft: Clauze contractuale standard 2021; Cadrul de confidențialitate a datelor UE-SUA</td></tr>
 <tr><td>Microsoft Azure Communication Services Email</td><td>Trimiterea e-mailurilor din Hub</td><td>Adresa destinatarului și mesajul</td><td>Locația datelor setată: Europa</td></tr>
-<tr><td>Microsoft Azure Service Bus (doar dacă este activată coada pentru întreruperi)</td><td>Păstrarea rapoartelor cât timp Hub-ul nu răspunde</td><td>Rapoartele stick-urilor</td><td>Dezvoltare: Sweden Central. Producție: <mark>[DE COMPLETAT: regiunea Azure]</mark></td></tr>
+<tr><td>Microsoft Azure Service Bus (doar dacă este activată coada pentru întreruperi)</td><td>Păstrarea rapoartelor cât timp Hub-ul nu răspunde</td><td>Rapoartele stick-urilor</td><td>Sweden Central (SEE)</td></tr>
 <tr><td>Microsoft Azure Storage (site static)</td><td>Găzduirea acestui site</td><td>Datele cererilor vizitatorilor, de exemplu adresa IP</td><td><mark>[DE COMPLETAT: regiunea Azure]</mark></td></tr>
 <tr><td>Cloudflare</td><td>Proxy în fața site-ului; înregistrări DNS. Traficul către Hub nu trece prin proxy-ul Cloudflare.</td><td>Datele cererilor vizitatorilor site-ului, de exemplu adresa IP</td><td>Cloudflare, Inc. (Statele Unite), rețea globală; Cadrul de confidențialitate a datelor UE-SUA, cu Clauzele contractuale standard UE ca alternativă</td></tr>
 <tr><td>GitHub (grupul Microsoft)</td><td>Cod sursă și descărcări; site-ul și Forge caută acolo versiunile</td><td>Adresa IP a celui care întreabă</td><td>GitHub, Inc. sau GitHub B.V.; Clauze contractuale standard (decizia 2021/914) și Cadrul de confidențialitate a datelor UE-SUA</td></tr>
@@ -48,6 +52,8 @@
 </div>
 <p>Codeforces, VJudge și alte site-uri de concurs nu sunt subîmputerniciți: sunt servicii independente folosite de concurent, iar Hub-ul le citește listele publice când organizatorul urmărește un concurs.</p>
 <p>Modificările se anunță cum prevede <a href="../dpa/#ro">acordul</a>.</p>
+
+<p><b>Notificarea modificărilor:</b> Organizatorii primesc o notificare cu cel puțin <b>30 de zile</b> înainte de adăugarea sau înlocuirea oricărui sub-împuternicit pentru datele concurenților.</p>
 
       </article>
     </main>
