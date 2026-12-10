@@ -65,3 +65,9 @@ test('no legal page publishes the house number of the correspondence address', (
     assert.ok(!/Tuculescu[\s,.]*(nr|no)?\.?\s*\d|nr\.\s*5(?!\d)/i.test(html), `${slug}: house number published`);
   }
 });
+
+test('no legal page names the internal key org-data-kek', () => {
+  for (const slug of SLUGS) {
+    assert.ok(!readFileSync(new URL(`${slug}/index.html`, root), 'utf8').includes('org-data-kek'), `${slug}: internal key name published`);
+  }
+});
