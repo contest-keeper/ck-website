@@ -28,3 +28,13 @@ test('the page warns that a build may be unsigned', () => {
   // ck-forge signs and notarises only when the pipeline has the credentials (its README, "Known limits").
   assert.ok(app.includes('SmartScreen') && app.includes('Gatekeeper'));
 });
+
+test('the browser bar colour is the page background of every look and theme', () => {
+  // theme-init.js and App.svelte each keep a copy of the --bg values; a changed background would leave the bar behind.
+  const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
+  const init = readFileSync(new URL('../public/theme-init.js', import.meta.url), 'utf8');
+  const bg = (selector) => css.match(new RegExp(`^${selector.replace(/[[\]().*]/g, '\\$&')}\\{[^}]*?--bg:(#[0-9a-f]+)`, 'im'))[1].toLowerCase().replace(/^#fff$/, '#ffffff');
+  const expected = `{ modern: { light: '${bg('.ck')}', dark: '${bg(':root[data-mode=dark] .ck')}' }, classic: { light: '${bg(':root[data-look=classic] .ck')}', dark: '${bg(':root[data-look=classic][data-mode=dark] .ck')}' } }`;
+  assert.ok(init.includes(expected), `theme-init.js: ${expected}`);
+  assert.ok(app.includes(`const BAR = ${expected};`), `App.svelte: ${expected}`);
+});

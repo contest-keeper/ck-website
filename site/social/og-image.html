@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png (1200x630, link previews) and public/logo-512.png (the logo in the JSON-LD).
+  Render with a local Chrome or Edge (absolute paths for --screenshot and the page):
+    msedge --headless=new --user-data-dir=<empty folder> --hide-scrollbars --window-size=1200,630 --screenshot=../public/og-image.png og-image.html
+    msedge --headless=new --user-data-dir=<empty folder> --hide-scrollbars --window-size=512,512 --screenshot=../public/logo-512.png "og-image.html?logo"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Contest Keeper social image</title>
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden}
+  body{
+    font-family:'Segoe UI',-apple-system,system-ui,sans-serif;color:#0F1F2E;
+    background:radial-gradient(ellipse 70% 55% at 50% 110%,rgba(11,124,122,.16),transparent 70%),#fff;
+    display:flex;align-items:center;gap:64px;padding:0 96px;box-sizing:border-box;
+  }
+  .icon{flex:none;width:232px;height:232px;border-radius:52px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#fff,#F4F7F7);box-shadow:0 0 0 1px rgba(0,0,0,.14),0 2px 4px rgba(0,0,0,.08),0 20px 48px rgba(0,0,0,.12)}
+  .icon img{width:144px;height:144px;image-rendering:pixelated}
+  h1{margin:0 0 18px;font-size:76px;line-height:1.02;letter-spacing:-.035em;font-weight:700}
+  p{margin:0;font-size:34px;line-height:1.35;color:#5B6B78;max-width:24ch}
+  .url{margin-top:28px;font-size:26px;color:#0B7C7A;font-weight:600}
+  body.logo{padding:0;justify-content:center;background:#fff}
+  body.logo .text{display:none}
+  body.logo .icon{width:100%;height:100%;border-radius:0;box-shadow:none;background:#fff}
+  body.logo .icon img{width:384px;height:384px}
+</style>
+</head>
+<body>
+  <div class="icon"><img src="../../docs/brand/logo.svg" alt="" /></div>
+  <div class="text">
+    <h1>Contest Keeper</h1>
+    <p>Locked-down contest computers on USB sticks, with live monitoring</p>
+    <div class="url">contestkeeper.com</div>
+  </div>
+  <script>if (location.search === '?logo') document.body.className = 'logo';</script>
+</body>
+</html>

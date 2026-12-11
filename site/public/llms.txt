@@ -1,0 +1,24 @@
+# Contest Keeper
+
+> Free, open-source tool for programming contests: it turns x86-64 PCs into locked-down contest computers that start from a USB stick, and lets organizers watch every stick live, with submissions on Codeforces and vJudge matched to what the sticks reported.
+
+Contest Keeper has three parts. Keeper Forge (Windows and macOS) writes Keeper OS to USB sticks with the contest settings. Keeper OS starts the contest computer with a network lock and a proxy, so the contestant reaches only the allowed sites. Keeper Hub collects the sticks' signed reports, shows them live and warns about gaps, copied sticks, changed settings and judge submissions that no stick explains. It is a work in progress: not yet tested end to end with a real contest on real hardware. Watching Kilonova is not built. The Hub shows evidence to look at, never proof of cheating or of fair play.
+
+## Site
+
+- [Contest Keeper](https://contestkeeper.com/): what it is, how it works, downloads and questions
+- [Full page text](https://contestkeeper.com/llms-full.txt): the text of the home page in Markdown
+
+## Code (Apache License 2.0)
+
+- [Keeper Forge](https://github.com/contest-keeper/ck-forge): writes the sticks; releases with the Windows installer and the macOS app
+- [Keeper OS](https://github.com/contest-keeper/ck-os): the system on the stick and its agent; what a stick records and sends
+- [Keeper Hub](https://github.com/contest-keeper/ck-hub): the server and the organizers' live page
+- [All repositories](https://github.com/contest-keeper)
+
+## Legal
+
+- [Privacy notice](https://contestkeeper.com/legal/privacy/)
+- [For contestants](https://contestkeeper.com/legal/contestants/)
+- [Terms of service](https://contestkeeper.com/legal/terms/)
+- [Legal notice](https://contestkeeper.com/legal/imprint/)
