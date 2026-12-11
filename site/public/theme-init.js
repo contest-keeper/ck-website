@@ -9,3 +9,12 @@ try {
   document.documentElement.dataset.look = 'modern';
   document.documentElement.dataset.mode = 'light';
 }
+
+// The browser bar takes the page background (the same colours as --bg in app.css and in App.svelte's BAR).
+try {
+  const d = document.documentElement.dataset;
+  const bg = { modern: { light: '#ffffff', dark: '#0c1216' }, classic: { light: '#c0c0c0', dark: '#2b2b2b' } };
+  document.querySelector('meta[name="theme-color"]').content = bg[d.look][d.mode];
+} catch {
+  /* the default colour stays */
+}
