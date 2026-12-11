@@ -15,12 +15,12 @@ export const INTRO =
   'Contest Keeper turns ordinary PCs into locked-down contest computers that start from a USB stick, and lets organizers watch every stick live from a web page. It has three parts: Keeper Forge writes the sticks, Keeper OS runs on them, and Keeper Hub collects what they report and compares it with the judge.';
 
 export const AUDIENCE =
-  'It is for organizers of programming contests who want every contestant to work on a known, locked-down system: olympiads, school and university contests, and ICPC-style team contests run on Codeforces or vJudge. The contest computers start from the stick, so their own disks are not used.';
+  'It is for organizers of programming contests who want every contestant to work on a known, locked-down system: olympiads, school contests and ICPC-style team contests run on Codeforces or vJudge. The contest computers start from the stick, so their own disks are not used.';
 
 export const STEPS = [
   {
     name: 'Keeper Forge writes the sticks',
-    text: 'On a Windows or macOS computer, Keeper Forge saves the contest settings in a profile and writes Keeper OS to USB sticks, each with its own identity. Every stick is read back and checked after writing. Forge then tells your Hub about the sticks.',
+    text: 'On a Windows computer, Keeper Forge saves the contest settings in a profile and writes Keeper OS to USB sticks, each with its own identity. On a Mac, Forge prepares the stick and a Terminal command writes it. Every stick is read back and checked after writing. Forge then tells your Hub about the sticks.',
   },
   {
     name: 'Keeper OS locks down the contest computer',
@@ -58,7 +58,7 @@ export const FAQ = [
   },
   {
     q: 'What computers do I need?',
-    a: 'The contest computers must be x86-64 PCs that can start from a USB stick. Apple silicon Macs cannot start the stick. Keeper Forge, which writes the sticks, runs on Windows 10 or newer and on macOS.',
+    a: 'The contest computers must be x86-64 PCs that can start from a USB stick. Apple silicon Macs cannot start the stick. Keeper Forge, which writes the sticks, runs on Windows 10 or newer. It also runs on macOS, where a Terminal command does the writing.',
   },
   {
     q: 'Does Contest Keeper prove that someone cheated?',
@@ -66,7 +66,7 @@ export const FAQ = [
   },
   {
     q: 'What does it record about contestants?',
-    a: 'The screen is recorded by default, in low quality, and kept on the stick unless the organizer chooses to upload it. To see logins and submissions, the proxy opens the HTTPS traffic to the allowed sites. For each submission the stick sends a hash and the size of the source, not the source itself. Telling contestants about this is the organizer’s job.',
+    a: 'The screen is recorded by default, in low quality, and kept on the stick unless the organizer chooses to upload it. To see logins and submissions, the proxy opens the HTTPS traffic to the allowed sites. A stick with a Hub sends heartbeats, logins and submissions on Codeforces and vJudge, the addresses of pages loaded through the proxy, the team name, messages, and a screenshot when the organizer asks for one. For a submission it sends a hash and the size of the source, not the source itself. Telling contestants about this is the organizer’s job.',
   },
   {
     q: 'Is it free, and is it ready?',
