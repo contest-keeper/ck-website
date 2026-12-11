@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/licences.mjs",
-    "build": "node scripts/build-site.mjs",
+    "build": "node scripts/build.mjs",
     "preview": "vite preview",
     "test": "node --test scripts/"
   },

@@ -2,11 +2,12 @@
   import { onMount, tick } from 'svelte';
   import logo from './logo.svg';
   import { releaseDownloads } from './downloads.js';
-  import { INTRO, AUDIENCE, STEPS, FEATURES, FAQ, OPEN_SOURCE, REPOS, RELEASES } from './content.js';
+  import { INTRO, AUDIENCE, STEPS, FEATURES, FAQ, OPEN_SOURCE, REPOS } from './content.js';
 
   // Change these in one place.
   const HOLDER = 'Contest Keeper';
   const YEARS = '2026';
+  const RELEASES = 'https://github.com/contest-keeper/ck-forge/releases';
   // The develop site links to the latest develop build through the Hub, which sends visitors to a short-lived
   // link on private Azure storage (the forge pipeline puts the file there); the real site offers the latest
   // release on GitHub. The channel is set when the site is built.
@@ -39,13 +40,21 @@
       /* private mode: the choice still applies until the page closes */
     }
   }
+  // The browser bar takes the page background: the --bg of each look and theme in app.css (also in theme-init.js).
+  const BAR = { modern: { light: '#ffffff', dark: '#0c1216' }, classic: { light: '#c0c0c0', dark: '#2b2b2b' } };
+  function setBar() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = BAR[look]?.[mode] ?? '#ffffff';
+  }
   function setLook(value) {
     look = root.dataset.look = value;
     save('ck-look', value);
+    setBar();
   }
   function setMode(value) {
     mode = root.dataset.mode = value;
     save('ck-mode', value);
+    setBar();
   }
   async function openSettings() {
     settingsOpen = true;

@@ -171,9 +171,9 @@ h1{margin:0 0 14px;font-family:var(--head);font-size:clamp(38px,5.4vw,66px);line
 .repos{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
 .info .repos a{display:inline-block;line-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 :root[data-look=classic] .info h2{letter-spacing:0}
-/* Shown only on touch screens: the downloads are programs for a computer. */
+/* Shown only on phones (a small touch screen): the downloads are programs for a computer. */
 .meta.phone{display:none}
-@media (hover:none) and (pointer:coarse){
+@media (hover:none) and (pointer:coarse) and (max-width:767px){
   .meta.phone{display:block;max-width:34ch;margin:0 auto 14px;text-align:center;font-size:14px;color:var(--ink)}
 }
 

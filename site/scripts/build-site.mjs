@@ -131,7 +131,3 @@ export async function buildSite({ outDir = join(root, 'dist'), logLevel } = {}) 
   }
   return outDir;
 }
-
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await buildSite();
-}
