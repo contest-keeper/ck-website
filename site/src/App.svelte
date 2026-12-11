@@ -2,11 +2,11 @@
   import { onMount, tick } from 'svelte';
   import logo from './logo.svg';
   import { releaseDownloads } from './downloads.js';
+  import { INTRO, AUDIENCE, STEPS, FEATURES, FAQ, OPEN_SOURCE, REPOS, RELEASES } from './content.js';
 
   // Change these in one place.
   const HOLDER = 'Contest Keeper';
   const YEARS = '2026';
-  const RELEASES = 'https://github.com/contest-keeper/ck-forge/releases';
   // The develop site links to the latest develop build through the Hub, which sends visitors to a short-lived
   // link on private Azure storage (the forge pipeline puts the file there); the real site offers the latest
   // release on GitHub. The channel is set when the site is built.
@@ -24,8 +24,9 @@
     licences.querySelector('summary').focus();
   }
 
-  // index.html has already put the saved look and theme on <html>.
-  const root = document.documentElement;
+  // index.html has already put the saved look and theme on <html>. The build also renders this component in Node
+  // to write the page's HTML, where there is no document; the look only shows in the panel, which starts closed.
+  const root = typeof document === 'undefined' ? { dataset: {} } : document.documentElement;
   let look = $state(root.dataset.look);
   let mode = $state(root.dataset.mode);
   let settingsOpen = $state(false);
@@ -150,6 +151,7 @@
       <h1 class="rv rv2">Contest Keeper</h1>
       <p class="rv rv3 sub">Build contest computers on USB sticks, and watch every one from your Hub</p>
       <div class="rv rv4 cta">
+        <p class="meta phone">Keeper Forge runs on a Windows or macOS computer. Open this page there to download it.</p>
         <div class="osgrid">
           <div class="os">
             <a class="bt" href={download}>
@@ -178,6 +180,49 @@
         {/if}
       </div>
     </section>
+
+    <div class="info">
+      <section aria-labelledby="what">
+        <h2 id="what">What it is</h2>
+        <p>{INTRO}</p>
+      </section>
+      <section aria-labelledby="who">
+        <h2 id="who">Who it is for</h2>
+        <p>{AUDIENCE}</p>
+      </section>
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol class="steps">
+          {#each STEPS as step}
+            <li><h3>{step.name}</h3><p>{step.text}</p></li>
+          {/each}
+        </ol>
+      </section>
+      <section aria-labelledby="features">
+        <h2 id="features">What it does</h2>
+        <ul class="feats">
+          {#each FEATURES as feature}
+            <li>{feature}</li>
+          {/each}
+        </ul>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        {#each FAQ as item}
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        {/each}
+      </section>
+      <section aria-labelledby="oss">
+        <h2 id="oss">Free and open source</h2>
+        <p>{OPEN_SOURCE}</p>
+        <ul class="repos">
+          {#each REPOS as repo}
+            <li><a href={repo.href}>{repo.name}</a></li>
+          {/each}
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer>
