@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 
 const escapeAttr = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export function structuredData({ SITE, ORG, RELEASES, TITLE, DESCRIPTION, FAQ, REPOS }) {
+export function structuredData({ SITE, ORG, RELEASES, TITLE, DESCRIPTION, REPOS }) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -38,15 +38,6 @@ export function structuredData({ SITE, ORG, RELEASES, TITLE, DESCRIPTION, FAQ, R
         downloadUrl: `${RELEASES}/latest`,
         sameAs: [ORG, ...REPOS.map((r) => r.href)],
         publisher: { '@id': `${SITE}#organization` },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${SITE}#faq`,
-        mainEntity: FAQ.map(({ q, a }) => ({
-          '@type': 'Question',
-          name: q,
-          acceptedAnswer: { '@type': 'Answer', text: a },
-        })),
       },
     ],
   };
