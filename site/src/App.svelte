@@ -2,6 +2,7 @@
   import { onMount, tick } from 'svelte';
   import logo from './logo.svg';
   import { releaseDownloads } from './downloads.js';
+  import { INTRO, AUDIENCE, STEPS, FEATURES, FAQ, OPEN_SOURCE, REPOS } from './content.js';
 
   // Change these in one place.
   const HOLDER = 'Contest Keeper';
@@ -24,8 +25,9 @@
     licences.querySelector('summary').focus();
   }
 
-  // index.html has already put the saved look and theme on <html>.
-  const root = document.documentElement;
+  // index.html has already put the saved look and theme on <html>. The build also renders this component in Node
+  // to write the page's HTML, where there is no document; the look only shows in the panel, which starts closed.
+  const root = typeof document === 'undefined' ? { dataset: {} } : document.documentElement;
   let look = $state(root.dataset.look);
   let mode = $state(root.dataset.mode);
   let settingsOpen = $state(false);
@@ -38,13 +40,21 @@
       /* private mode: the choice still applies until the page closes */
     }
   }
+  // The browser bar takes the page background: the --bg of each look and theme in app.css (also in theme-init.js).
+  const BAR = { modern: { light: '#ffffff', dark: '#0c1216' }, classic: { light: '#c0c0c0', dark: '#2b2b2b' } };
+  function setBar() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = BAR[look]?.[mode] ?? '#ffffff';
+  }
   function setLook(value) {
     look = root.dataset.look = value;
     save('ck-look', value);
+    setBar();
   }
   function setMode(value) {
     mode = root.dataset.mode = value;
     save('ck-mode', value);
+    setBar();
   }
   async function openSettings() {
     settingsOpen = true;
@@ -150,6 +160,7 @@
       <h1 class="rv rv2">Contest Keeper</h1>
       <p class="rv rv3 sub">Build contest computers on USB sticks, and watch every one from your Hub</p>
       <div class="rv rv4 cta">
+        <p class="meta phone">Keeper Forge runs on a Windows or macOS computer. Open this page there to download it.</p>
         <div class="osgrid">
           <div class="os">
             <a class="bt" href={download}>
@@ -167,8 +178,9 @@
           </div>
         </div>
         <span class="meta first"><span class="dot"></span>{release} &middot; free and open source</span>
+        <span class="meta faint">Builds may be unsigned: Windows SmartScreen or macOS Gatekeeper can warn before the app opens.</span>
         {#if !DEV}
-          <span class="meta faint">To verify a download, run <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS`}>SHA256SUMS</a></span>
+          <span class="meta faint">To verify a download, run <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS.txt`}>SHA256SUMS.txt</a>. To also prove it was built by this project's pipeline, run <code>gh attestation verify &lt;file&gt; --repo contest-keeper/ck-forge</code></span>
         {/if}
         {#if DEV}
           <a class="meta os-link" href={`${HUB}/download/image`}>Sign in to download Keeper OS</a>
@@ -177,6 +189,49 @@
         {/if}
       </div>
     </section>
+
+    <div class="info">
+      <section aria-labelledby="what">
+        <h2 id="what">What it is</h2>
+        <p>{INTRO}</p>
+      </section>
+      <section aria-labelledby="who">
+        <h2 id="who">Who it is for</h2>
+        <p>{AUDIENCE}</p>
+      </section>
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol class="steps">
+          {#each STEPS as step}
+            <li><h3>{step.name}</h3><p>{step.text}</p></li>
+          {/each}
+        </ol>
+      </section>
+      <section aria-labelledby="features">
+        <h2 id="features">What it does</h2>
+        <ul class="feats">
+          {#each FEATURES as feature}
+            <li>{feature}</li>
+          {/each}
+        </ul>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        {#each FAQ as item}
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        {/each}
+      </section>
+      <section aria-labelledby="oss">
+        <h2 id="oss">Free and open source</h2>
+        <p>{OPEN_SOURCE}</p>
+        <ul class="repos">
+          {#each REPOS as repo}
+            <li><a href={repo.href}>{repo.name}</a></li>
+          {/each}
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -185,14 +240,15 @@
       <div class="licbody">
         <p>
           Contest Keeper (Forge, Hub, the agent and this site) is licensed under the
-          <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The code we depend on is limited to
-          permissive licences (MIT, Apache-2.0, BSD, ISC), checked on every change.
+          <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The code we depend on uses
+          permissive licences (MIT, Apache-2.0, BSD, ISC) and the SIL Open Font Licence for the font; the licence information is in the
+          file linked below.
         </p>
         <p>
           Keeper OS is built from free software that runs as separate programs: the Linux kernel, the GNU tools, Squid,
           XFCE, Firefox, VSCodium, Code::Blocks and Geany. Their licences, mostly GPL, are kept inside the image. Every
-          image comes with a written offer of its source code, next to the download on your Hub. Proprietary software is
-          never part of a published image.
+          image comes with a written offer of its source code, next to the download on your Hub. We add no proprietary programs
+          to a published image; the base system may carry firmware files that its maintainers allow to be redistributed.
         </p>
         <p>
           <a href="THIRD-PARTY-LICENSES.txt">Licences of the packages this site is built from</a>. The Hub and Forge
@@ -206,6 +262,6 @@
       <a href="./legal/cookies/">Cookies</a>
       <a href="./legal/imprint/">Legal notice</a>
     </nav>
-    <span>Copyright &copy; {YEARS} {HOLDER}</span>
+    <p class="copy">Copyright &copy; {YEARS} {HOLDER}</p>
   </footer>
 </div>

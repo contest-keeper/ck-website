@@ -8,10 +8,12 @@ header a, nav a { display: inline-block; padding: 0.6rem 0; }
 .draft, mark { background: var(--warn); color: var(--warnink); }
 .draft { border: 2px solid currentColor; border-radius: 8px; padding: 0 1rem; margin: 1rem 0; }
 article + article { border-top: 2px solid var(--hair); margin-top: 3rem; }
+/* One language at a time, no script: the article that is or holds the target, else #en. Browsers without :has() show all. */
+body:has(article:target, article :target) article:not(:target, :has(:target)), body:not(:has(article:target, article :target)) article:not(#en) { display: none; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 th, td { border: 1px solid var(--hair); padding: 0.5rem; text-align: left; vertical-align: top; }
 .sign { margin: 1.4rem 0; }
 footer { border-top: 1px solid var(--hair); margin-top: 3rem; color: var(--soft); font-size: 0.9rem; }
 nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
-@media print { header, footer { display: none; } body { max-width: none; font-size: 11pt; } a { color: inherit; } article + article { break-before: page; } }
+@media print { header, footer { display: none; } body { max-width: none; font-size: 11pt; } a { color: inherit; } }

@@ -4,3 +4,9 @@ extend-ignore-re = [
   '(?s)<article id="ro" lang="ro">.*?</article>',
   '<(p|span) lang="ro">.*?</(p|span)>',
 ]
+
+# Romanian words in the contestant guide that the English dictionary reads as typos.
+[default.extend-words]
+alege = "alege"
+permise = "permise"
+devine = "devine"

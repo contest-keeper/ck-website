@@ -9,5 +9,3 @@ reviews:
   tools:
     shellcheck:
       enabled: true
-    clippy:
-      enabled: true

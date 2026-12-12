@@ -10,6 +10,11 @@ legacy BIOS, tested only in QEMU (`ck-os/docs/base-images.md`, `ck-os/docs/image
 stays a hardware step for the user"). GRUB is locked, so the stick boots without a password and its menu cannot be
 edited (`ck-os/image/patch/rootfs/boot/grub/custom.cfg`). Stick boots from USB; the laptop's internal disk is not used.
 
+**What the locked GRUB menu does not stop.** It protects only the stick's own boot menu. Whoever holds the laptop can still
+open the firmware setup, boot another system, read the stick's signing secret from its state partition and rewrite the
+stick. Before the contest, on every laptop: set a firmware (BIOS/UEFI) password, lock the boot order to the stick, keep
+Secure Boot on, and keep sticks in the proctor's hands outside the contest.
+
 Table to fill, one row per brand actually tried (do not add brands from memory):
 
 | Brand / model | Boot menu key | Secure Boot on works? | Needed BIOS change | Date, tester | Screenshot |
@@ -32,6 +37,11 @@ reboot after a power cut (GRUB menu appears for a few seconds, must still boot).
 | "Settings refused: ... refused a settings file the Hub did not sign" | The stick rejected an unsigned or edited settings file and runs older settings. | As above. |
 | SUSPECT submission | The judge shows a submission by a logged-in handle that no stick event explains. | Organizer decision; do not accuse on the spot. |
 | Recorder state: waiting, recording, low disk, off | Waiting: before the start delay or start time. Low disk: less than 1500 MB free, recording stopped. | Low disk: tell the organizer, free space or swap the stick. |
+
+**What a missing warning does not mean.** The Hub only compares handles a stick itself reported, and only the newest 2
+handles and 2 contests per stick. A contestant who never logs in on the stick, who uses a phone or another computer, or
+who forged reports with a stick's secret may show no warning at all. Treat the dashboard as evidence to look at, never as
+proof of fair play or of cheating.
 
 A human must reproduce each warning on a test stick and screenshot it (some need deliberate tampering, for example
 editing the config partition, or booting a cloned stick), and fix the "suggested action" with the organizer.
