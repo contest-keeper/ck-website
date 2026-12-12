@@ -2,7 +2,6 @@
   import { onMount, tick } from 'svelte';
   import logo from './logo.svg';
   import { releaseDownloads } from './downloads.js';
-  import { INTRO, AUDIENCE, STEPS, FEATURES, FAQ, OPEN_SOURCE, REPOS } from './content.js';
 
   // Change these in one place.
   const HOLDER = 'Contest Keeper';
@@ -180,7 +179,7 @@
         <span class="meta first"><span class="dot"></span>{release} &middot; free and open source</span>
         <span class="meta faint">Builds may be unsigned: Windows SmartScreen or macOS Gatekeeper can warn before the app opens.</span>
         {#if !DEV}
-          <span class="meta faint">To verify a download, run <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS.txt`}>SHA256SUMS.txt</a>. To also prove it was built by this project's pipeline, run <code>gh attestation verify &lt;file&gt; --repo contest-keeper/ck-forge</code></span>
+          <span class="meta faint verify">To verify a download, run <code>Get-FileHash &lt;file&gt;</code> in PowerShell, or <code>shasum -a 256 &lt;file&gt;</code> on macOS, and compare with <a href={`${RELEASES}/latest/download/SHA256SUMS.txt`}>SHA256SUMS.txt</a>. To also prove it was built by this project's pipeline, run <code>gh attestation verify &lt;file&gt; --repo contest-keeper/ck-forge</code></span>
         {/if}
         {#if DEV}
           <a class="meta os-link" href={`${HUB}/download/image`}>Sign in to download Keeper OS</a>
@@ -189,49 +188,6 @@
         {/if}
       </div>
     </section>
-
-    <div class="info">
-      <section aria-labelledby="what">
-        <h2 id="what">What it is</h2>
-        <p>{INTRO}</p>
-      </section>
-      <section aria-labelledby="who">
-        <h2 id="who">Who it is for</h2>
-        <p>{AUDIENCE}</p>
-      </section>
-      <section aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <ol class="steps">
-          {#each STEPS as step}
-            <li><h3>{step.name}</h3><p>{step.text}</p></li>
-          {/each}
-        </ol>
-      </section>
-      <section aria-labelledby="features">
-        <h2 id="features">What it does</h2>
-        <ul class="feats">
-          {#each FEATURES as feature}
-            <li>{feature}</li>
-          {/each}
-        </ul>
-      </section>
-      <section aria-labelledby="faq">
-        <h2 id="faq">Questions</h2>
-        {#each FAQ as item}
-          <h3>{item.q}</h3>
-          <p>{item.a}</p>
-        {/each}
-      </section>
-      <section aria-labelledby="oss">
-        <h2 id="oss">Free and open source</h2>
-        <p>{OPEN_SOURCE}</p>
-        <ul class="repos">
-          {#each REPOS as repo}
-            <li><a href={repo.href}>{repo.name}</a></li>
-          {/each}
-        </ul>
-      </section>
-    </div>
   </main>
 
   <footer>

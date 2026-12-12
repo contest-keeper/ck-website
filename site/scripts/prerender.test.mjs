@@ -24,23 +24,18 @@ const jsonLd = () => [...html.matchAll(/<script type="application\/ld\+json">([^
 test('the built page holds its text, so crawlers that run no JavaScript read it', () => {
   // Without the prerender the body is an empty <div id="app">, and AI crawlers see only the title.
   const app = html.slice(html.indexOf('<div id="app">'));
-  for (const heading of ['Contest Keeper', 'What it is', 'Who it is for', 'How it works', 'What it does', 'Questions', 'Free and open source']) {
+  for (const heading of ['Contest Keeper']) {
     assert.match(app, new RegExp(`<h[12][^>]*>${heading}</h[12]>`), heading);
   }
   const text = unescape(app);
-  for (const part of [content.INTRO, content.AUDIENCE, ...content.STEPS.map((s) => s.text), ...content.FEATURES]) assert.ok(text.includes(part), part.slice(0, 40));
+  assert.ok(!text.includes('What it is'), 'the home page is one screen');
   assert.ok(text.includes('Download for Windows') && text.includes(`${content.RELEASES}`), 'download links without JavaScript');
 });
 
-test('the FAQ in the JSON-LD is the visible FAQ, word for word', () => {
-  // Google ignores (or penalises) FAQ markup that is not on the page.
-  const section = html.slice(html.indexOf('id="faq"'), html.indexOf('</section>', html.indexOf('id="faq"')));
-  const visible = [...section.matchAll(/<h3>([^<]*)<\/h3>(?:<!--[^>]*-->|\s)*<p>([^<]*)<\/p>/g)].map((m) => ({ q: unescape(m[1]), a: unescape(m[2]) }));
-  assert.ok(visible.length >= 5, `found ${visible.length} questions`);
+test('the JSON-LD describes the software and holds no FAQ the page does not show', () => {
   const blocks = jsonLd();
   assert.equal(blocks.length, 1);
-  const faq = blocks[0]['@graph'].find((n) => n['@type'] === 'FAQPage');
-  assert.deepEqual(faq.mainEntity.map((e) => ({ q: e.name, a: e.acceptedAnswer.text })), visible);
+  assert.ok(!blocks[0]['@graph'].some((n) => n['@type'] === 'FAQPage'));
   const app = blocks[0]['@graph'].find((n) => n['@type'] === 'SoftwareApplication');
   assert.equal(app.offers.price, '0');
   assert.equal(app.url, SITE);
@@ -93,7 +88,7 @@ test('robots.txt, sitemap.xml and llms.txt point at the real site', () => {
 });
 
 test('page text cannot close the JSON-LD element or break out of an attribute', () => {
-  const hostile = { ...content, TITLE: '"><script>x()</script>', FAQ: [{ q: '</script><script>x()</script>', a: '<!--' }] };
+  const hostile = { ...content, TITLE: '"><script>x()</script>', DESCRIPTION: '</script><script>x()</script>' };
   const tags = headTags(hostile);
   assert.equal(tags.match(/<script/g).length, 1);
   assert.equal(tags.match(/<\/script>/g).length, 1);
