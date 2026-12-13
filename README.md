@@ -15,7 +15,7 @@
 <p align="center">
   <a href="#how-it-fits">How it fits</a> ·
   <a href="#build-and-run">Build and run</a> ·
-  <a href="https://github.com/contest-keeper/ck-forge/releases/tag/dev">Download Keeper Forge (preview)</a> ·
+  <a href="https://github.com/contest-keeper/ck-forge/releases/latest">Download Keeper Forge</a> ·
   <a href="https://github.com/contest-keeper">Contest Keeper</a>
 </p>
 
