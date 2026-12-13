@@ -188,7 +188,6 @@
           {#if isMac}{@render macOs()}{@render winOs()}{:else}{@render winOs()}{@render macOs()}{/if}
         </div>
         <span class="meta first"><span class="dot"></span>{release} &middot; free and open source</span>
-        <span class="meta faint">If Windows says it protected your PC, choose More info, then Run anyway. If macOS will not open it, choose Open Anyway in System Settings, Privacy &amp; Security.</span>
         {#if DEV}
           <a class="meta os-link" href={`${HUB}/download/image`}>Sign in to download Keeper OS</a>
         {:else}
