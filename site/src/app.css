@@ -205,7 +205,6 @@ footer{flex:none;padding:14px 24px 16px;border-top:var(--bw) solid var(--hair);f
   .sub{font-size:17px}
   .cta{margin-top:16px}
 }
-@media (max-width:767px){.meta.faint.verify{display:none}}
 
 /* Phones: nothing is wider than the screen, and the header fits at 320px. */
 .pg{min-width:0;max-width:100%}
