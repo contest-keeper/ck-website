@@ -21,7 +21,7 @@ test('the licence text claims only what the build can show', () => {
 
 test('the page warns that a build may be unsigned', () => {
   // ck-forge signs and notarises only when the pipeline has the credentials (its README, "Known limits").
-  assert.ok(app.includes('SmartScreen') && app.includes('Gatekeeper'));
+  assert.ok(app.includes('Run anyway') && app.includes('Open Anyway'));
 });
 
 test('the browser bar colour is the page background of every look and theme', () => {
