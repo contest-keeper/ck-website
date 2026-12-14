@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   validateHubUrl(env, mode);
 
   return {
-    base: './',
+    base: '/',
     plugins: [svelte()],
   };
 });

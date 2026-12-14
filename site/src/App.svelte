@@ -245,7 +245,7 @@
           to a published image; the base system may carry firmware files that its maintainers allow to be redistributed.
         </p>
         <p>
-          <a href="THIRD-PARTY-LICENSES.txt">Licences of the packages this site is built from</a>. The Hub and Forge
+          <a href="/THIRD-PARTY-LICENSES.txt">Licences of the packages this site is built from</a>. The Hub and Forge
           carry their own list with every release.
         </p>
       </div>
@@ -255,10 +255,10 @@
   <footer>
     <button class="licbtn" type="button" aria-haspopup="dialog" aria-expanded={licencesOpen} aria-controls="licences" bind:this={licencesBtn} onclick={() => (licencesOpen ? closeLicences() : openLicences())}>Licences</button>
     <nav class="legal" aria-label="Legal">
-      <a href="./legal/privacy/">Privacy</a>
-      <a href="./legal/terms/">Terms</a>
-      <a href="./legal/cookies/">Cookies</a>
-      <a href="./legal/imprint/">Legal notice</a>
+      <a href="/legal/privacy/">Privacy</a>
+      <a href="/legal/terms/">Terms</a>
+      <a href="/legal/cookies/">Cookies</a>
+      <a href="/legal/imprint/">Legal notice</a>
     </nav>
     <p class="copy">Copyright &copy; {YEARS} {HOLDER}</p>
   </footer>

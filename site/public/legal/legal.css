@@ -38,6 +38,6 @@ nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
 footer .copy { margin: 0.5rem 0 0; font-size: 0.85rem; }
 @media (max-width: 600px) {
   table { font-size: 0.84rem; }
-  th, td { padding: 0.35rem 0.4rem; overflow-wrap: anywhere; }
+  th, td { padding: 0.35rem 0.4rem; overflow-wrap: break-word; }
 }
 @media print { header, footer { display: none; } body { max-width: none; font-size: 11pt; } a { color: inherit; } }
