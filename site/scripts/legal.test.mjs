@@ -43,7 +43,7 @@ test('the only address of the project in the legal pages is the support one', ()
 });
 
 test('the landing page links to the privacy, terms, cookie and imprint pages', () => {
-  for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`./legal/${slug}/`), slug);
+  for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`/legal/${slug}/`), slug);
 });
 
 test('the privacy notice says, in both languages, what a stick cannot guarantee', () => {

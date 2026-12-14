@@ -89,7 +89,7 @@ test('vite.config.js enforces validateHubUrl on build', async (t) => {
 
     process.env.VITE_HUB_URL = 'https://hub.example.com';
     const cfg = configFn({ mode: 'production' });
-    assert.equal(cfg.base, './');
+    assert.equal(cfg.base, '/');
   } finally {
     if (prevUrl === undefined) delete process.env.VITE_HUB_URL;
     else process.env.VITE_HUB_URL = prevUrl;
