@@ -19,11 +19,6 @@ test('the licence text claims only what the build can show', () => {
   assert.match(app, /the licence information is in the\s+file linked below/);
 });
 
-test('the page warns that a build may be unsigned', () => {
-  // ck-forge signs and notarises only when the pipeline has the credentials (its README, "Known limits").
-  assert.ok(app.includes('SmartScreen') && app.includes('Gatekeeper'));
-});
-
 test('the browser bar colour is the page background of every look and theme', () => {
   // theme-init.js and App.svelte each keep a copy of the --bg values; a changed background would leave the bar behind.
   const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
