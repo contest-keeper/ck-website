@@ -1,19 +1,44 @@
 /* The legal pages are plain files outside the app, so they carry their own few styles. */
-:root { color-scheme: light dark; --bg: #fff; --ink: #0f1f2e; --soft: #5b6b78; --hair: #e1ecec; --link: #0b7c7a; --warn: #fff3c4; --warnink: #3d2e00; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0c1216; --ink: #f2f6f8; --soft: #a9b7c1; --hair: #22303a; --link: #6fd6d2; --warn: #4a3a00; --warnink: #fff3c4; } }
+:root { color-scheme: light dark; --bg: #fff; --ink: #0f1f2e; --soft: #5b6b78; --hair: #e1ecec; --link: #0b7c7a; --pbg: #0b7c7a; --pfg: #fff; --warn: #fff3c4; --warnink: #3d2e00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c1216; --ink: #f2f6f8; --soft: #a9b7c1; --hair: #22303a; --link: #6fd6d2; --pbg: #6fd6d2; --pfg: #06222a; --warn: #4a3a00; --warnink: #fff3c4; } }
+* { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 52rem; padding: 1rem; background: var(--bg); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
 a { color: var(--link); }
-header { display: flex; justify-content: space-between; gap: 1rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--hair); margin-bottom: 1.25rem; }
 header a, nav a { display: inline-block; padding: 0.6rem 0; }
+header .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+header .brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+header .lang { display: inline-flex; align-items: center; gap: 1rem; }
+header .lang a { text-decoration: none; color: var(--soft); border-bottom: 2px solid transparent; }
+header .lang a:hover { color: var(--ink); }
+/* Highlight the active language matching the visible article (default #en when no target). */
+body:not(:has(article:target, article :target)) header .lang a[href="#en"],
+body:has(#en:target, #en :target) header .lang a[href="#en"],
+body:has(#ro:target, #ro :target) header .lang a[href="#ro"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--link);
+}
 .draft, mark { background: var(--warn); color: var(--warnink); }
 .draft { border: 2px solid currentColor; border-radius: 8px; padding: 0 1rem; margin: 1rem 0; }
 article + article { border-top: 2px solid var(--hair); margin-top: 3rem; }
 /* One language at a time, no script: the article that is or holds the target, else #en. Browsers without :has() show all. */
 body:has(article:target, article :target) article:not(:target, :has(:target)), body:not(:has(article:target, article :target)) article:not(#en) { display: none; }
-.scroll { overflow-x: auto; }
+.scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-th, td { border: 1px solid var(--hair); padding: 0.5rem; text-align: left; vertical-align: top; }
+th, td { border: 1px solid var(--hair); padding: 0.5rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .sign { margin: 1.4rem 0; }
-footer { border-top: 1px solid var(--hair); margin-top: 3rem; color: var(--soft); font-size: 0.9rem; }
+.not-found { text-align: center; padding: 4rem 0; }
+.not-found .eyebrow { margin: 0 0 0.5rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--link); }
+.not-found h1 { margin: 0 0 0.75rem; }
+.not-found p { color: var(--soft); }
+.btn { display: inline-block; margin-top: 0.75rem; padding: 0.65rem 1.5rem; border-radius: 999px; background: var(--pbg); color: var(--pfg); font-weight: 600; text-decoration: none; }
+footer { border-top: 1px solid var(--hair); margin-top: 3rem; padding-top: 0.5rem; color: var(--soft); font-size: 0.9rem; }
 nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+footer .copy { margin: 0.5rem 0 0; font-size: 0.85rem; }
+@media (max-width: 600px) {
+  table { font-size: 0.84rem; }
+  .scroll table { min-width: 30rem; }
+  th, td { padding: 0.35rem 0.4rem; overflow-wrap: break-word; }
+}
 @media print { header, footer { display: none; } body { max-width: none; font-size: 11pt; } a { color: inherit; } }

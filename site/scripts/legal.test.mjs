@@ -19,6 +19,7 @@ for (const slug of SLUGS) {
     assert.equal(html.match(/<article/g).length, ids.length, `${slug}: article without id and lang`);
     const links = [...html.match(/<header>.*<\/header>/)[0].matchAll(/<a href="#([^"]+)" lang="([^"]+)">/g)];
     assert.deepEqual(links.map((l) => [l[1], l[2]]), ids.map(([, id, lang]) => [id, lang]), `${slug}: header links`);
+    assert.match(html.match(/<header>.*<\/header>/)[0], /<span class="lang">.*<\/span>/, `${slug}: language links grouped`);
     assert.equal(html.match(/class="draft"/g).length, ids.length, `${slug}: draft banner per article`);
     const ro = html.slice(html.indexOf('<article id="ro"'), html.lastIndexOf('</article>'));
     for (const [, href] of ro.matchAll(/href="(\.\.\/[a-z]+\/[^"]*)"/g)) assert.ok(href.endsWith('#ro') || /#[a-z-]+$/.test(href), `${slug}: Romanian link ${href} lacks a language anchor`);
@@ -42,7 +43,7 @@ test('the only address of the project in the legal pages is the support one', ()
 });
 
 test('the landing page links to the privacy, terms, cookie and imprint pages', () => {
-  for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`./legal/${slug}/`), slug);
+  for (const slug of ['privacy', 'terms', 'cookies', 'imprint']) assert.ok(app.includes(`/legal/${slug}/`), slug);
 });
 
 test('the privacy notice says, in both languages, what a stick cannot guarantee', () => {

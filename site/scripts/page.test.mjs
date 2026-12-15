@@ -28,3 +28,25 @@ test('the browser bar colour is the page background of every look and theme', ()
   assert.ok(init.includes(expected), `theme-init.js: ${expected}`);
   assert.ok(app.includes(`const BAR = ${expected};`), `App.svelte: ${expected}`);
 });
+
+test('the homepage names Keeper Forge, links brand, Hub, and releases, and avoids stale extension copy', () => {
+  assert.match(app, /<a class="brand" href="\/">Contest Keeper<\/a>/);
+  assert.ok(app.includes('Download <strong>Keeper Forge</strong>'));
+  assert.ok(app.includes("const DEFAULT_HUB = 'https://hub.contestkeeper.com'"));
+  assert.ok(app.includes('<a class="inline-link" href={HUB}>your Hub</a>'));
+  assert.ok(app.includes('<a class="inline-link" href={RELEASES}>{release}</a>'));
+  assert.ok(!app.includes('Matches the browser extension'));
+});
+
+test('initial paint does not blur or hide the hero', () => {
+  const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
+  assert.ok(!/@keyframes\s+(rv|swapa|swapb)\b/.test(css));
+});
+
+test('unknown routes render a 404 view and static 404.html carries strict CSP', () => {
+  assert.ok(app.includes('Page not found') && app.includes('Go home'));
+  const notFound = readFileSync(new URL('../public/404.html', import.meta.url), 'utf8');
+  assert.match(notFound, /Content-Security-Policy" content="default-src 'none';/);
+  assert.ok(!/unsafe-inline|unsafe-eval|<script|\sstyle=|\son\w+=/.test(notFound));
+  assert.ok(notFound.includes('Page not found') && notFound.includes('href="/">Go home</a>'));
+});
