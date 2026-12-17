@@ -240,7 +240,7 @@
         </p>
         <p>
           Keeper OS is built from free software that runs as separate programs: the Linux kernel, the GNU tools, Squid,
-          XFCE, Firefox, VSCodium, Code::Blocks and Geany. Their licences, mostly GPL, are kept inside the image. Every
+          XFCE, Chromium, VSCodium, Code::Blocks and Geany. Their licences, mostly GPL, are kept inside the image. Every
           image comes with a written offer of its source code, next to the download on <a href={HUB}>your Hub</a>. We add no proprietary programs
           to a published image; the base system may carry firmware files that its maintainers allow to be redistributed.
         </p>
