@@ -20,11 +20,11 @@ export const AUDIENCE =
 export const STEPS = [
   {
     name: 'Keeper Forge writes the sticks',
-    text: 'On a Windows computer, Keeper Forge saves the contest settings in a profile and writes Keeper OS to USB sticks, each with its own identity. On a Mac, Forge prepares the stick and a Terminal command writes it. Every stick is read back and checked after writing. Forge then tells your Hub about the sticks.',
+    text: 'On a Windows or macOS computer, Keeper Forge saves the contest settings in a profile and writes Keeper OS to USB sticks, each with its own identity. On a Mac, Forge asks for the administrator password before writing. Every stick is read back and checked after writing. Forge then tells your Hub about the sticks.',
   },
   {
     name: 'Keeper OS locks down the contest computer',
-    text: 'Start each computer from its stick. Keeper OS applies the settings at boot and locks the network before it comes up: the contestant reaches only the allowed sites, through a proxy on the stick. The desktop has Firefox, Code::Blocks and VSCodium, with C, C++, Java, Python and Kotlin.',
+    text: 'Start each computer from its stick. Keeper OS applies the settings at boot and locks the network before it comes up: the contestant reaches only the allowed sites, through a proxy on the stick. The desktop has Chromium, Code::Blocks and VSCodium, with C, C++, Java, Python and Kotlin.',
   },
   {
     name: 'Keeper Hub shows every stick live',
@@ -58,7 +58,7 @@ export const FAQ = [
   },
   {
     q: 'What computers do I need?',
-    a: 'The contest computers must be x86-64 PCs that can start from a USB stick. Apple silicon Macs cannot start the stick. Keeper Forge, which writes the sticks, runs on Windows 10 or newer. It also runs on macOS, where a Terminal command does the writing.',
+    a: 'The contest computers must be x86-64 PCs that can start from a USB stick. Apple silicon Macs cannot start the stick. Keeper Forge, which writes the sticks, runs on Windows 10 or newer and on macOS (where it asks for the administrator password to write a stick).',
   },
   {
     q: 'Does Contest Keeper prove that someone cheated?',
