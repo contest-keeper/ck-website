@@ -220,7 +220,7 @@
           {:else}
             <span class="meta faint">Keeper OS images are available from <a class="inline-link" href={HUB}>your Hub</a> after you sign&nbsp;in</span>
           {/if}
-          <span class="meta faint">Not code-signed yet: the commands skip the security warning, or see the first-launch steps in the <a class="inline-link" href={RELEASES}>release notes</a> &middot; No Linux build yet</span>
+          <span class="meta faint">Not code-signed yet: the commands skip the security warning, or see the first-launch steps in the <a class="inline-link" href={RELEASES}>release notes</a> &middot; <a class="inline-link" href="https://github.com/contest-keeper/ck-forge#code-signing-policy">Code signing policy</a> &middot; No Linux build yet</span>
         </div>
       </section>
     {/if}
