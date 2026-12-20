@@ -51,7 +51,7 @@ token, Hub session or the Wi-Fi password in a screenshot or the text (blur or us
 
 ## What a human must try or screenshot
 
-For each, run on a Windows PC against the dev Hub (`https://hub.dev.contestkeeper.com`, see `ck-hub/docs/user-checks.md`)
+For each, run on a Windows PC against the dev Hub (`https://hub-dev.contestkeeper.com`, see `ck-hub/docs/user-checks.md`)
 or a local one (`ck-hub/dev/hub-dev.ps1`), with a throwaway account:
 
 - Sign-up, mail link, first login, switching organization. Screenshot: login, organization selector.
