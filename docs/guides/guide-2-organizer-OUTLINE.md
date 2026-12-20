@@ -36,8 +36,7 @@ token, Hub session or the Wi-Fi password in a screenshot or the text (blur or us
    "Erase these sticks?" ("This ERASES everything on:") with **Erase and write** / **Cancel**; progress; **Cancel**
    leaves a partly written stick that must be written again; on success "Written and read back, SHA-256 ...". An
    option writes to a file or a virtual disk for testing. Page **Sticks**: **Refresh from the Hub**, **Retire** (click
-   twice) to retire a stick's key. After writing: check each stick boots and appears on the dashboard. Enrolment codes:
-   `ck-hub/docs/superpowers/specs/2026-11-18-enrolment-code-design.md`.
+   twice) to retire a stick's key. After writing: check each stick boots and appears on the dashboard.
 7. **Hub dashboard.** Filters: all, online, offline, needs a look, new, archived. A stick is online if it sent a
    heartbeat in the last 60 s. Commands: message, lock, unlock (only if the stick advertises it), shutdown.
    Recordings page (viewer role and up). Warnings are listed in guide 3.
@@ -52,7 +51,7 @@ token, Hub session or the Wi-Fi password in a screenshot or the text (blur or us
 
 ## What a human must try or screenshot
 
-For each, run on a Windows PC against the dev Hub (`https://hub.dev.contestkeeper.com`, see `ck-hub/docs/user-checks.md`)
+For each, run on a Windows PC against the dev Hub (`https://hub-dev.contestkeeper.com`, see `ck-hub/docs/user-checks.md`)
 or a local one (`ck-hub/dev/hub-dev.ps1`), with a throwaway account:
 
 - Sign-up, mail link, first login, switching organization. Screenshot: login, organization selector.
@@ -71,12 +70,9 @@ or a local one (`ck-hub/dev/hub-dev.ps1`), with a throwaway account:
 ## Facts still unknown
 
 - The collection and deletion procedure for recordings that stay on a stick.
-- The egui names above come from the source of `develop` (`ck-forge/app-egui/src/*.rs`), not from a run. The old
-  Tauri window (`app/`, `ui/`) is not described; the egui window is the one to document. Check each name against a
-  run, and check the parity table `ck-forge/docs/egui-parity.md` for anything marked "Windows test pending".
+- The window names above come from an older `develop` and were not checked in a run. The window has since been
+  reorganised (sidebar groups **Make a stick**, **Library** and **Other**): check every name against the current
+  window, and the table in `ck-forge/docs/egui-parity.md` for screens not yet tried on Windows.
 - Archiving, restoring and deleting a stick are Hub dashboard actions; no egui button for them was found.
-- Offline reporting (`sessions/plan-offline-queue-2026-12-02.md`) and member roles (`plan-member-roles-2026-12-02.md`)
-  will change screens: update when they land.
-- Which window the released installer actually ships: `ck-forge/README.md` still describes the Tauri window (`app/`,
-  `ui/`) and its build; `docs/egui-parity.md` says egui replaces it only after parity and the user's agreement (R6.3).
-  The user says Forge is the egui window: confirm that the installer on the releases page starts it.
+- Offline reporting and member roles have landed since this outline was written (December 2026): re-check the screens
+  they changed.

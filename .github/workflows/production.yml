@@ -21,6 +21,7 @@ jobs:
     # Run by hand, it must not publish another branch.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -58,7 +59,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@c35ca93e6ab5f57293b09328f901dc2b6b910458 # main
+    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@a3ebcc17c5b88dfa0464045be0327c540f7654de # main
     secrets:
       cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     with:

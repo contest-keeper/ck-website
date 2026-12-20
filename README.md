@@ -28,15 +28,7 @@ to install Keeper Forge. It is a work in progress.
 
 ## How it fits
 
-```mermaid
-flowchart LR
-    Forge["Keeper Forge"] -->|writes| Stick["USB stick<br/>Keeper OS + ck-agent"]
-    Forge -->|registers sticks| Hub["Keeper Hub"]
-    Stick -->|signed reports| Hub
-    Hub -->|commands| Stick
-    Stick -->|submissions| Judge["Judge<br/>Codeforces, vJudge"]
-    Judge -->|submission list| Hub
-```
+<p align="center"><img src="docs/images/how-it-fits.svg" width="100%" alt="Keeper Forge writes the USB sticks and registers them with Keeper Hub. Each stick sends signed reports to the Hub and gets commands back. Contestants submit to the judge, and the Hub reads the judge's submission list to compare."></p>
 
 [Keeper Forge](https://github.com/contest-keeper/ck-forge) prepares the sticks,
 [Keeper OS](https://github.com/contest-keeper/ck-os) runs on them,
@@ -46,12 +38,7 @@ deployed with [ck-infra](https://github.com/contest-keeper/ck-infra).
 
 ## Where a download comes from
 
-```mermaid
-flowchart LR
-    Visitor["Visitor"] --> Site["Website"]
-    Site -->|develop site| Hub["Keeper Hub<br/>develop build"]
-    Site -->|public site| GitHub["ck-forge release<br/>on GitHub"]
-```
+The develop site offers the newest develop build of Forge through the develop Hub. The public site links to the latest Forge release on GitHub.
 
 ## Build and run
 
@@ -75,8 +62,9 @@ The build reads two variables:
 
 A merge to `develop` builds the site and deploys it to the develop site (`develop.yml`). Promoting `develop` to `main`
 deploys the public site, https://contestkeeper.com (`production.yml`), after the reviewer of the `production`
-environment approves. Both use `deploy-website.yml` of [ck-infra](https://github.com/contest-keeper/ck-infra), which
-makes a storage account static website (`infra/website`) behind a Cloudflare Worker. This repository has no release PR and no version.
+environment approves. Both use `deploy-website.yml` of [ck-infra](https://github.com/contest-keeper/ck-infra)
+(`infra/website`). Develop uploads the built site to a Cloudflare Worker as static assets; production, until its pin moves,
+still uploads it to a storage account static website behind a Cloudflare Worker. This repository has no release PR and no version.
 
 ## Known limits
 

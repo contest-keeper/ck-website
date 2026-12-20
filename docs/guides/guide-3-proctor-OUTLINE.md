@@ -5,7 +5,7 @@ cannot be written from code: it needs real-laptop tests. Facts below are read fr
 
 ## 1. Boot keys and Secure Boot per laptop brand (NEEDS REAL TESTS)
 
-What the code says: the image boots in UEFI, UEFI with Secure Boot (Canonical's signed shim, GRUB and kernel) and
+What the code says: the image boots in UEFI, UEFI with Secure Boot (Debian's signed shim, GRUB and kernel) and
 legacy BIOS, tested only in QEMU (`ck-os/docs/base-images.md`, `ck-os/docs/image-profiles.md`: "A real laptop boot
 stays a hardware step for the user"). GRUB is locked, so the stick boots without a password and its menu cannot be
 edited (`ck-os/image/patch/rootfs/boot/grub/custom.cfg`). Stick boots from USB; the laptop's internal disk is not used.
@@ -49,7 +49,7 @@ editing the config partition, or booting a cloned stick), and fix the "suggested
 
 ## 3. Offline sticks
 
-Code facts: events are queued on the stick (up to 10 000) and sent when the Hub is reachable (`ck-os/crates/ck-agent-uplink/src/queue.rs`); whether heartbeats are queued too: UNKNOWN, not checked. Plan `sessions/plan-offline-queue-2026-12-02.md` changes this: re-read it and the code before writing.
+Code facts: events are queued on the stick (up to 10 000) and sent when the Hub is reachable (`ck-os/crates/ck-agent-uplink/src/queue.rs`); whether heartbeats are queued too: UNKNOWN, not checked. The offline queue has since been merged (December 2026): re-read the code before writing.
 Human test: unplug the network on a running stick for several minutes, restore it, and see what the dashboard
 shows and how long events take to appear.
 
