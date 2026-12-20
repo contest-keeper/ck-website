@@ -20,7 +20,10 @@ for (const slug of SLUGS) {
     const links = [...html.match(/<header>.*<\/header>/)[0].matchAll(/<a href="#([^"]+)" lang="([^"]+)">/g)];
     assert.deepEqual(links.map((l) => [l[1], l[2]]), ids.map(([, id, lang]) => [id, lang]), `${slug}: header links`);
     assert.match(html.match(/<header>.*<\/header>/)[0], /<span class="lang">.*<\/span>/, `${slug}: language links grouped`);
-    assert.equal(html.match(/class="draft"/g).length, ids.length, `${slug}: draft banner per article`);
+    // Final pages carry no draft note or open placeholder; the organiser's templates carry a template note per article.
+    const template = ['contestants', 'guardians'].includes(slug);
+    assert.equal((html.match(/class="draft"/g) ?? []).length, template ? ids.length : 0, `${slug}: note per article`);
+    if (!template) assert.ok(!/\[(YYYY|AAAA|TO FILL|DE COMPLETAT|to verify|de verificat)|\[Proposed|\[Propus|<mark>/.test(html), `${slug}: open placeholder`);
     const ro = html.slice(html.indexOf('<article id="ro"'), html.lastIndexOf('</article>'));
     for (const [, href] of ro.matchAll(/href="(\.\.\/[a-z]+\/[^"]*)"/g)) assert.ok(href.endsWith('#ro') || /#[a-z-]+$/.test(href), `${slug}: Romanian link ${href} lacks a language anchor`);
     for (const [, href] of html.matchAll(/href="(\.[^"]*|#[^"]*)"/g)) {
