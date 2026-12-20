@@ -76,7 +76,7 @@ The build reads two variables:
 A merge to `develop` builds the site and deploys it to the develop site (`develop.yml`). Promoting `develop` to `main`
 deploys the public site, https://contestkeeper.com (`production.yml`), after the reviewer of the `production`
 environment approves. Both use `deploy-website.yml` of [ck-infra](https://github.com/contest-keeper/ck-infra), which
-makes a storage account static website (`infra/website`) behind a Cloudflare Worker. This repository has no release PR and no version.
+uploads the built site to a Cloudflare Worker as static assets (`infra/website`). This repository has no release PR and no version.
 
 ## Known limits
 

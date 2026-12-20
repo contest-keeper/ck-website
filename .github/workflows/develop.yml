@@ -1,6 +1,6 @@
 name: Develop
 
-# Every merge to develop builds the site and deploys it to the develop environment in Azure.
+# Every merge to develop builds the site and deploys it to the develop environment (Cloudflare Workers static assets).
 
 on:
   push:
@@ -48,7 +48,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@44eedd5a5ae49e53b0516fecb014a0cbf6dd2efd # develop
+    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@4be0a3004ae56406096501ef99d7fe16cf33ae82 # ck-infra#149; re-pin to its develop merge commit
     secrets:
       cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     with:
