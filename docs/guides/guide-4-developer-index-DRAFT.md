@@ -20,7 +20,8 @@ with the judge (Codeforces, VJudge).
 | `ck-infra` | Terraform for Azure (`infra/azure`) and the website (`infra/website`), and the deploy workflows the other repositories call. | `README.md`, `docs/azure.md` |
 | `ck-website` | The landing site (Svelte and Vite in `site/`) and these guides. | `README.md` |
 
-How data moves: Forge writes `config.json` (format in `ck-protocol`) onto the stick's `CKCONFIG` partition. At boot,
+How data moves: Forge writes `config.json` (format in `ck-protocol`) onto the stick's `CKCONFIG` partition (on an
+old ICPC-based image without `CKCONFIG`, onto the EFI partition). At boot,
 `ck-agent` applies it, then sends signed heartbeats and events to the Hub. The Hub shows them and compares them with the
 judge's submission list.
 
