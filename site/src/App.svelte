@@ -198,6 +198,7 @@
                   Download for Windows
                 </a>
                 <span class="meta faint">Windows 10 or newer, 64-bit</span>
+                <span class="meta faint">or in PowerShell: <code class="cmd">irm https://contestkeeper.com/install.ps1 | iex</code></span>
               </div>
             {/snippet}
             {#snippet macOs()}
@@ -207,6 +208,7 @@
                   Download for macOS
                 </a>
                 <span class="meta faint">Apple silicon and Intel</span>
+                <span class="meta faint">or in Terminal: <code class="cmd">curl -fsSL https://contestkeeper.com/install-macos.sh | sh</code></span>
               </div>
             {/snippet}
             <!-- The visitor's own system first, in the page order too, so keyboards and screen readers meet it first. -->
@@ -218,7 +220,7 @@
           {:else}
             <span class="meta faint">Keeper OS images are available from <a class="inline-link" href={HUB}>your Hub</a> after you sign&nbsp;in</span>
           {/if}
-          <span class="meta faint">No Linux build yet &middot; macOS first-launch steps in <a class="inline-link" href={RELEASES}>release notes</a></span>
+          <span class="meta faint">Not code-signed yet: the commands skip the security warning, or see the first-launch steps in the <a class="inline-link" href={RELEASES}>release notes</a> &middot; <a class="inline-link" href="https://github.com/contest-keeper/ck-forge#code-signing-policy">Code signing policy</a> &middot; No Linux build yet</span>
         </div>
       </section>
     {/if}
