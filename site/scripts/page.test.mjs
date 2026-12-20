@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const app = readFileSync(new URL('../src/App.svelte', import.meta.url), 'utf8');
+// The page's English texts: App.svelte asks for them by key.
+const en = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.url), 'utf8'));
+const english = Object.values(en).join('\n');
 
 test('the page shows no download-verification instructions (owner, 2026-12-13)', () => {
   assert.ok(!app.includes('gh attestation verify'));
@@ -12,11 +15,11 @@ test('the page shows no download-verification instructions (owner, 2026-12-13)',
 
 test('the licence text claims only what the build can show', () => {
   // Nothing in CI compares a licence with an allow list, and the font is under the SIL Open Font Licence.
-  assert.ok(!/checked on every change/.test(app));
-  assert.ok(app.includes('Open Font Licence'));
+  assert.ok(!/checked on every change/.test(english));
+  assert.ok(english.includes('Open Font Licence'));
   // Two packages have no licence file, so the generated file holds their licence names only.
-  assert.ok(!/the texts are in the\s+file linked below/.test(app));
-  assert.match(app, /the licence information is in the\s+file linked below/);
+  assert.ok(!/the texts are in the\s+file linked below/.test(english));
+  assert.match(english, /the licence information is in the\s+file linked below/);
 });
 
 test('the browser bar colour is the page background of every look and theme', () => {
@@ -31,11 +34,11 @@ test('the browser bar colour is the page background of every look and theme', ()
 
 test('the homepage names Keeper Forge, links brand, Hub, and releases, and avoids stale extension copy', () => {
   assert.match(app, /<a class="brand" href="\/">Contest Keeper<\/a>/);
-  assert.ok(app.includes('Download <strong>Keeper Forge</strong>'));
+  assert.ok(app.includes("{t('hero.download_before')}<strong>Keeper Forge</strong>") && en['hero.download_before'] === 'Download ');
   assert.ok(app.includes("const DEFAULT_HUB = 'https://hub.contestkeeper.com'"));
-  assert.ok(app.includes('<a class="inline-link" href={HUB}>your Hub</a>'));
+  assert.ok(app.includes(`<a class="inline-link" href={HUB}>{t('hero.your_hub')}</a>`) && en['hero.your_hub'] === 'your Hub');
   assert.ok(app.includes('<a class="inline-link" href={RELEASES}>{release}</a>'));
-  assert.ok(!app.includes('Matches the browser extension'));
+  assert.ok(!english.includes('Matches the browser extension'));
 });
 
 test('initial paint does not blur or hide the hero', () => {
@@ -44,7 +47,7 @@ test('initial paint does not blur or hide the hero', () => {
 });
 
 test('unknown routes render a 404 view and static 404.html carries strict CSP', () => {
-  assert.ok(app.includes('Page not found') && app.includes('Go home'));
+  assert.ok(en['not_found.title'] === 'Page not found' && en['not_found.home'] === 'Go home');
   const notFound = readFileSync(new URL('../public/404.html', import.meta.url), 'utf8');
   assert.match(notFound, /Content-Security-Policy" content="default-src 'none';/);
   assert.ok(!/unsafe-inline|unsafe-eval|<script|\sstyle=|\son\w+=/.test(notFound));
