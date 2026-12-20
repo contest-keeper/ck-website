@@ -1,6 +1,7 @@
 #!/bin/sh
 # Installs the latest Keeper Forge release: curl -fsSL https://contestkeeper.com/install-macos.sh | sh
 # Files that curl downloads are not quarantined, so Gatekeeper does not stop the app, which is not notarized yet.
+# Redirects (GitHub sends release files to its CDN) must stay on HTTPS: a downgrade could swap the files.
 set -eu
 
 base=https://github.com/contest-keeper/ck-forge/releases/latest/download
@@ -13,8 +14,8 @@ tmp=$(mktemp -d)
 trap 'hdiutil detach -quiet "$tmp/mnt" 2>/dev/null || true; rm -rf "$tmp"' EXIT
 
 echo "Downloading Keeper Forge..."
-curl -fL --progress-bar -o "$tmp/$dmg" "$base/$dmg"
-curl -fsSL -o "$tmp/SHA256SUMS.txt" "$base/SHA256SUMS.txt"
+curl --proto '=https' --tlsv1.2 -fL --progress-bar -o "$tmp/$dmg" "$base/$dmg"
+curl --proto '=https' --tlsv1.2 -fsSL -o "$tmp/SHA256SUMS.txt" "$base/SHA256SUMS.txt"
 want=$(awk -v f="$dmg" '$2 == f { print $1 }' "$tmp/SHA256SUMS.txt")
 got=$(shasum -a 256 "$tmp/$dmg" | awk '{ print $1 }')
 if [ -z "$want" ] || [ "$want" != "$got" ]; then
