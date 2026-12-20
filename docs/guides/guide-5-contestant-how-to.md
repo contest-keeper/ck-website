@@ -3,7 +3,8 @@
 Status: DRAFT, 2026-12-08. English first, Romanian below. Words in [SQUARE BRACKETS] are filled in by the organizer per
 contest. The "What is recorded" and "Privacy" parts only point to the contestant sheet in guide 1, which still needs
 legal review: do not copy numbers or retention periods into this page. The countdown and the offline documentation are
-marked "if your organizer turned it on": they are not in the image yet, and this text must not go out before they are.
+marked "if your organizer turned it on": both are now in the image (`ck-countdown`, `/opt/ck-docs`); check the wording
+against a booted stick before this page goes out.
 
 This page is meant to be the default help file on the contest stick (and a web page). It describes what the software
 does for a contestant. It does not describe how the system is protected.
