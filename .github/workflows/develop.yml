@@ -48,7 +48,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@c9c13e911f3e820d038253077513ae410c946991 # develop
+    uses: contest-keeper/ck-infra/.github/workflows/deploy-website.yml@44eedd5a5ae49e53b0516fecb014a0cbf6dd2efd # develop
     secrets:
       cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     with:
