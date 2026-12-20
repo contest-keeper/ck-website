@@ -136,6 +136,12 @@ header{
 :root[data-look=classic] .opt{border-radius:0;background:var(--bg);box-shadow:var(--bev)}
 :root[data-look=classic] .opt[aria-pressed=true]{background:var(--sel);box-shadow:var(--bevp)}
 :root[data-look=classic][data-mode=dark] .opt[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--acc),var(--bevp)}
+select.lang{
+  width:100%;min-height:44px;padding:0 10px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:0;border-radius:14px;
+  box-shadow:inset 0 0 0 1px var(--hair);cursor:pointer;
+}
+select.lang:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
+:root[data-look=classic] select.lang{border-radius:0;background:var(--bg);box-shadow:var(--bevp)}
 .opt .prev{height:34px;display:flex;align-items:center;gap:4px;padding:0 6px;border-radius:8px}
 .opt .prev i{display:block;height:14px;flex:1;background:currentColor;opacity:.3;border-radius:99px}
 .opt .prev.n{background:#fff;color:#0B7C7A;box-shadow:inset 0 0 0 1px #E1ECEC}
