@@ -1,16 +1,18 @@
 # Installs the latest Keeper Forge release: irm https://contestkeeper.com/install.ps1 | iex
 # Files that PowerShell downloads have no Mark of the Web, so SmartScreen does not stop the installer, which is
-# not code-signed yet. The block keeps its settings out of the caller's session.
+# not code-signed yet. The block keeps its settings out of the caller's session, and the TLS setting, which is
+# process-wide, is put back at the end.
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue' # the progress bar makes downloads many times slower in Windows PowerShell
-  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+  $tls = [Net.ServicePointManager]::SecurityProtocol
 
   $base = 'https://github.com/contest-keeper/ck-forge/releases/latest/download'
   $exe = 'keeper-forge-setup-x64.exe'
   $dir = Join-Path ([IO.Path]::GetTempPath()) "keeper-forge-$([guid]::NewGuid())"
   New-Item -ItemType Directory -Path $dir | Out-Null
   try {
+    [Net.ServicePointManager]::SecurityProtocol = $tls -bor [Net.SecurityProtocolType]::Tls12
     Write-Host 'Downloading Keeper Forge...'
     Invoke-WebRequest "$base/$exe" -OutFile "$dir\$exe" -UseBasicParsing
     Invoke-WebRequest "$base/SHA256SUMS.txt" -OutFile "$dir\SHA256SUMS.txt" -UseBasicParsing
@@ -20,6 +22,7 @@
     Write-Host 'Starting the installer...'
     Start-Process -FilePath "$dir\$exe" -Wait
   } finally {
+    [Net.ServicePointManager]::SecurityProtocol = $tls
     Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
   }
 }
