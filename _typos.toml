@@ -10,3 +10,7 @@ extend-ignore-re = [
 alege = "alege"
 permise = "permise"
 devine = "devine"
+
+# The Romanian catalogue of the home page is a whole text in another language.
+[files]
+extend-exclude = ["site/src/i18n/ro.json"]
