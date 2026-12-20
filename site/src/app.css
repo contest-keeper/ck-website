@@ -177,7 +177,6 @@ h1{margin:0 0 14px;font-family:var(--head);font-size:clamp(38px,5.4vw,66px);line
 .meta{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;font-size:13px;color:var(--soft)}
 .meta.first{margin-top:10px}
 .meta.faint{color:var(--faint);text-wrap:balance}
-.cmd{font-size:12px;user-select:all}
 .os-link{padding:12px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--live);animation:ping 2.4s ease-in-out infinite}
 
